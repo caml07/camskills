@@ -33,7 +33,7 @@ Abre el menú interactivo, escoge un perfil y selecciona **Codex**, **OpenCode**
 ╭──────────────────────────────────────────────────╮
 │  CAMSKILLS   /   AGENT SKILL MANAGER             │
 ╰──────────────────────────────────────────────────╯
-  141 skills / Codex + OpenCode / no sudo
+  142 skills / Codex + OpenCode / no sudo
 
   › Install / Sync
     Browse catalog
@@ -75,7 +75,7 @@ La ejecución sin terminal requiere `-y` para instalar o quitar enlaces.
 | **Pstack** | Verificación avanzada, agentes, principios y revisión Thermo-Nuclear. |
 | **Everything** | Todas las skills del catálogo, sin instalar alias duplicados. |
 
-El catálogo contiene **141 skills únicas** agrupadas en `engineering`, `design`, `mobile`, `workflow` y `pstack`. La distribución original de Pstack incluye 67; sus versiones de `tdd` y `teach` quedan internas y prevalecen las variantes ya curadas.
+El catálogo contiene **142 skills únicas** agrupadas en `engineering`, `design`, `mobile`, `workflow` y `pstack`. La distribución original de Pstack incluye 67; sus versiones de `tdd` y `teach` quedan internas y prevalecen las variantes ya curadas.
 
 [**Ver el catálogo completo**](docs/CATALOG.md) · [**Ver procedencia y versiones**](UPSTREAM.md)
 
@@ -123,6 +123,20 @@ El instalador usa **enlaces simbólicos**, así que una actualización del check
 ./setup install --profile all --dry-run     # Previsualizar
 ./setup remove --profile core --agent both -y
 ```
+
+Para actualizar el **contenido upstream** de las skills instaladas, primero
+consulta el diff y después sincroniza únicamente las fuentes reconciliables:
+
+```bash
+python3 scripts/skill-updater.py check
+python3 scripts/skill-updater.py sync --dry-run
+python3 scripts/skill-updater.py sync
+python3 scripts/skill-updater.py review --source impeccable
+```
+
+`skill-updater` conserva los forks curados y los cambios locales; no ejecuta
+hooks ni instala plugins de terceros. Puedes instalar su skill en ambos agentes
+con `./setup install --skill skill-updater --agent both -y`.
 
 `--replace` es **opt-in**: antes de sustituir un archivo, enlace o directorio preexistente, lo guarda en una copia de seguridad bajo `~/.local/state/camskills/backups/` (o `$XDG_STATE_HOME/camskills/backups/`). La desinstalación solo elimina enlaces que reconoce como propios; no borra carpetas ajenas.
 

@@ -25,6 +25,7 @@ solo cuando la fase correspondiente los necesite.
 | Diagnóstico de infraestructura, despliegue o migración | `wizard` cuando son pasos humanos | `security-audit` cuando hay seguridad; skill del stack si existe | No asumir autorización para producción |
 | Entrevista pedagógica o práctica de examen | Tutor socrático (sin pipeline) | `academic-notes` solo cuando se solicita guardar | No invocar TDD/reviews para estudiar |
 | Descubrir nuevas skills | `find-skills` | Ninguno | Evaluar procedencia y evitar instalaciones duplicadas |
+| Actualizar o auditar las skills externas de CamSkills | `skill-updater` | `ai-native-workflow` solo si se cambia el código del updater | Respetar forks curados, overlays, licencias y SHAs; tocar `cam-route` al final |
 
 ## Selección de intensidad
 
@@ -45,6 +46,9 @@ comprobaciones mínimas no autoriza afirmar que algo quedó verificado.
   React Native; `mobile-app-ui-design` para exploración de pantallas.
 - **Expo:** `expo-overview` primero y una sola skill Expo especializada,
   por ejemplo `expo-router`, `expo-animation` o `expo-data-fetching`.
+  Las versiones recientes priorizan `@expo/agent-cli` para comandos Expo;
+  consultar la guía vigente de `expo-overview` en vez de aplicar recetas
+  CLI antiguas.
 - **Review:** `code-review` pregunta si cumple la spec y convenciones;
   `thermo-nuclear-code-quality-review` pregunta si la arquitectura se está
   volviendo compleja; `thermo-nuclear-review` busca defectos y riesgos.
@@ -63,6 +67,10 @@ comprobaciones mínimas no autoriza afirmar que algo quedó verificado.
   `no-use-effect` como restricción existente.
 - **Pstack:** `poteto-mode` solo por petición explícita; no es la ruta
   global por defecto ni modifica la política de Cam Route.
+- **Upstream de skills:** `skill-updater` contrasta repositorios contra
+  `skill-updater.lock.json`; difiere la integración de forks que requieran
+  revisión y protege los cambios locales. Una actualización de Pstack no
+  convierte su distribución *skills-only* en plugin nativo.
 
 ## Casos para comprobar el routing
 
@@ -80,6 +88,7 @@ comprobaciones mínimas no autoriza afirmar que algo quedó verificado.
 | "Crea cómo probar automáticamente el simulador" | `create-verification-skill` | Standard |
 | "Mejora los textos del informe" | `humanizer` si es estilo humano, `doc-system` si es documentación técnica | Quick |
 | "Ajusta solo un typo en README" | `doc-system` si requiere documentación, o edición directa | Quick |
+| "Actualiza CamSkills desde los remotos y revisa mis forks" | `skill-updater`; integrar `cam-route` al terminar | Deep |
 
 Estos casos son **criterios de evaluación del agente**. No existe un
 clasificador de texto determinista que pueda interpretarlos sin contexto.

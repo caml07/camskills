@@ -65,6 +65,26 @@ También puedes elegir una categoría o una o varias skills:
 continúan apuntando a las versiones curadas de ingeniería. Las variantes
 internas de Pstack no sobrescriben esas versiones.
 
+## Actualización del contenido de las skills
+
+El comando `./setup install` administra **enlaces**, no descarga cambios
+upstream. Para revisar o aplicar actualizaciones de fuentes externas usa:
+
+```bash
+python3 scripts/skill-updater.py check
+python3 scripts/skill-updater.py sync --dry-run
+python3 scripts/skill-updater.py sync
+python3 scripts/skill-updater.py review --source impeccable
+```
+
+El updater compara la revisión instalada en
+`scripts/skill-updater.lock.json` con los remotos descritos en
+`scripts/skill-updater-sources.json`, hace backups antes de escribir y
+detiene toda la sincronización ante conflictos. Los forks `impeccable` e
+`impeccable-rn` necesitan reconciliación manual. No corre hooks ni actualiza
+plugins npm. Para usarlo como skill desde Codex/OpenCode, ejecuta
+`./setup install --skill skill-updater --agent both -y`.
+
 ## Comandos
 
 | Comando | Qué hace |

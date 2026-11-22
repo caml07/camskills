@@ -52,6 +52,12 @@ cuando correspondan. Prioridad cuando hay varias necesidades:
   si encaja mejor con el objetivo (por ejemplo, `tanstack-query` para caché
   o `statechart` para máquinas de estados). Respeta las skills marcadas
   para invocación explícita y no cargues todo el catálogo para decidir.
+- **Actualización de CamSkills:** usa `skill-updater` como ruta principal.
+  Primero consulta upstream, sincroniza las copias sin conflicto, revisa
+  manualmente los forks como `impeccable` e `impeccable-rn`, y ejecuta
+  las pruebas. Modifica este router **solo al final**, si la comparación
+  revela nuevas rutas, contratos o deprecaciones. No apliques un
+  `npx skills update` global que sustituya overlays curados.
 - Si no existe un repo o no se puede ejecutar la app, conserva el flujo
   aplicable y declara qué parte de la verificación falta.
 
@@ -78,6 +84,10 @@ cargar, usa las herramientas presentes y declara la limitación.
   y otros flujos con subagentes solo se ejecutan en paralelo si el runtime
   puede despacharlos y aislar correctamente sus recursos. No inventes
   subagentes, herramientas, modelos ni resultados.
+- `skill-updater` administra únicamente el contenido de skills externas
+  dentro de CamSkills. Los plugins npm, hooks y configuraciones de agentes
+  requieren un flujo aparte y autorización pertinente; una actualización
+  de skill nunca los habilita por implicación.
 - Ponytail es un plugin de OpenCode, no una skill portable para Codex.
   Si está presente, úsalo con su modo lazy en fases de calidad.
   En otros runtimes, usa `deslop` u otra revisión disponible.

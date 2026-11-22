@@ -24,6 +24,9 @@ docs/                    Documentación de usuario
   documenta únicamente cuándo seleccionarlas.
 - Cambios a upstream deben registrarse en [`UPSTREAM.md`](UPSTREAM.md).
   Conserva licencias y modificaciones locales que hagan al fork portátil.
+- Usa `python3 scripts/skill-updater.py check` antes de sincronizar. Los
+  cambios automáticos pasan por `sync` y los forks curados por `review`;
+  `scripts/skill-updater.lock.json` registra revisiones ya integradas.
 - Las rutas de Codex deben resolver a la skill original o a un overlay
   específico. Evita copiar la misma skill a varias rutas.
 

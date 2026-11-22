@@ -4,6 +4,7 @@
 |-------|--------|------|----------|--------|
 | context7-mcp | Context7 (Upstash) | third-party (local workflow) | `@upstash/context7-mcp` (npm) | MCP remoto: revisar flujo de consulta; sin paquete local que actualizar |
 | cam-route | caml07 | own | — | editar directamente; revisar junto con `ai-native-workflow` y su tabla de rutas |
+| skill-updater | caml07 | own | — | mantener `scripts/skill-updater.py`, fuentes y lock; actualizar forks solo por revisión |
 | ai-native-workflow | caml07 | own | — | editar directamente; mantener los gates de verificación y revisión proporcional |
 | doc-system | psistema/caml07 | own | — | edición directa |
 | eas-app-stores | expo | third-party | `expo/skills` | `npx skills add expo/skills --skill eas-app-stores -g -y` |
@@ -47,7 +48,7 @@
 | academic-notes | psistema/caml07 | own | — | edición directa |
 | notes-vault | psistema/caml07 | own | — | edición directa |
 | osf-vault | psistema/caml07 | own | — | edición directa |
-| pstack/* | Lauren Tan / Cursor, port de Michael Denyer | third-party (skills-only) | `michael-denyer/pstack-claude` @ `0dcb9cc` (`plugins/pstack/skills`) | Sincronizar manualmente; conservar notices/licencias, no instalar hooks globales, no reemplazar `tdd` ni `teach` |
+| pstack/* | Lauren Tan / Cursor, port de Michael Denyer | third-party (skills-only) | `michael-denyer/pstack-claude` @ `d4a3f16` (`plugins/pstack/skills`) | Sincronizar con skill-updater; conservar notices/licencias, no instalar hooks globales, no reemplazar `tdd` ni `teach` |
 | opencode-skill-creator | antongulin | plugin | npm `opencode-skill-creator` | checkout en `~/Projects/opencode-skill-creator`; actualizar paquete en `plugins` |
 | ponytail | @dietrichgebert | plugin | npm | actualizar paquete en `plugins` |
 | skill-creator | psistema/caml07 | own | — | edición directa |
@@ -200,3 +201,30 @@ Cam Route integration 2026-11-09:
 - Exposed both to Codex and OpenCode through the normal symlink structure.
 - Local Codex/OpenCode `AGENTS.md` pointers activate routing on multi-step
   development tasks; ordinary questions remain outside the engineering loop.
+
+Additional upstream audit 2026-11-22:
+
+- Updated Pstack skills-only from `0dcb9cc` to `d4a3f166b64e61ce0bbbb530238d3f6d13c772f2`
+  (v0.9.147). Preserved the 67-skill collection and the existing
+  Matt Pocock `tdd`/`teach` public aliases. Removed obsolete upstream
+  reference files and added current ones without installing native hooks.
+- Updated Expo skills from `a9e5bd3` to
+  `88d9bd79f3fa8452a778fbac65bae162c0b32ce4`, preserving the
+  `Framework (OSS).` and `EAS service (paid).` local description prefixes.
+  Legacy Expo adapters remain local.
+- Reconciled the OpenCode/Codex-adapted Impeccable fork from `f866ce1` to
+  `b49177d32788f2dc585c42831d845dacf1ebed2c` (v4.10.0),
+  including launcher engine 0.1.27, while retaining path and question-tool
+  adaptations. Re-reviewed `impeccable-rn` against that revision without
+  importing web-only motion capture and browser workflows; see `FORK.md`.
+- Updated Humanizer from `0ef9fe5` to
+  `a32f24407364c74c812b43c15926d638bee1e072` (v4.0.0).
+  Matt Pocock, Vercel Agent Skills, Vercel skills, security-audit, mobile-app-ui-design
+  and junior-to-senior were checked; no relevant installed skill content changed.
+- Preserved the pre-existing local `doc-system` modification. Pre-sync backups
+  live under `~/.cache/camskills-backups/2026-11-22-before-upstream-sync/`.
+- Added `skill-updater`, backed by `scripts/skill-updater.py`, the
+  `skill-updater-sources.json` manifest and `skill-updater.lock.json` SHAs.
+  It checks remote revisions, reconciles only safe changes with backups, blocks
+  conflicts and requires explicit fork intake. No commits, pushes or npm plugin
+  installations were performed as part of this audit.

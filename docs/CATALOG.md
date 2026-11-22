@@ -114,6 +114,7 @@ verificación. Incluye `poteto-mode`, `thermo-nuclear-code-quality-review`,
 | `notes-vault` | Creación de notas en Obsidian vault |
 | `osf-vault` | Notas, lectura y research agentico para el vault de Obsidian Soundfields; preserva Episode/Entity/Lore distinctions y commits locales seguros |
 | `skill-creator` | Creación de skills (flujo legacy con scripts) |
+| `skill-updater` | Sincronización reproducible de skills upstream, con lock de SHAs, backups, merges seguros y revisión manual de forks |
 | `tanstack-query` | TanStack Query patterns y best practices |
 | `security-audit` | Auditoría de seguridad de aplicaciones, APIs y clientes |
 

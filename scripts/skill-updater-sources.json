@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "pstack",
+      "url": "https://github.com/michael-denyer/pstack-claude.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": "plugins/pstack/skills",
+          "to": "skills/pstack"
+        }
+      ],
+      "cacheName": "pstack-claude"
+    },
+    {
+      "id": "expo",
+      "url": "https://github.com/expo/skills.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": "plugins/expo/skills",
+          "to": "skills/mobile",
+          "exclude": [
+            "README.md"
+          ]
+        },
+        {
+          "from": "plugins/expo-experiments/skills",
+          "to": "skills/mobile"
+        }
+      ],
+      "descriptionPrefix": {
+        "eas": "EAS service (paid). ",
+        "default": "Framework (OSS). "
+      },
+      "cacheName": "skills"
+    },
+    {
+      "id": "mattpocock",
+      "url": "https://github.com/mattpocock/skills.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": "skills/engineering",
+          "to": "skills/engineering"
+        },
+        {
+          "from": "skills/productivity",
+          "to": "skills/engineering"
+        }
+      ],
+      "cacheName": "mattpocock-skills"
+    },
+    {
+      "id": "vercel-agent",
+      "url": "https://github.com/vercel-labs/agent-skills.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": "skills/react-native-skills",
+          "to": "skills/mobile/vercel-react-native-skills"
+        }
+      ],
+      "cacheName": "agent-skills"
+    },
+    {
+      "id": "vercel-skills",
+      "url": "https://github.com/vercel-labs/skills.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": "skills/find-skills",
+          "to": "skills/workflow/find-skills"
+        }
+      ],
+      "cacheName": "vercel-skills"
+    },
+    {
+      "id": "humanizer",
+      "url": "https://github.com/blader/humanizer.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": ".",
+          "to": "skills/workflow/humanizer",
+          "include": [
+            "SKILL.md"
+          ]
+        }
+      ],
+      "cacheName": "humanizer"
+    },
+    {
+      "id": "junior-to-senior",
+      "url": "https://github.com/juliusbrussee/skills.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": "skills/junior-to-senior",
+          "to": "skills/engineering/junior-to-senior"
+        }
+      ],
+      "cacheName": "juliusbrussee-skills"
+    },
+    {
+      "id": "security-audit",
+      "url": "https://github.com/cloudflare/security-audit-skill.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": "skills/security-audit",
+          "to": "skills/workflow/security-audit"
+        }
+      ],
+      "cacheName": "security-audit-skill"
+    },
+    {
+      "id": "mobile-app-ui-design",
+      "url": "https://github.com/ceorkm/mobile-app-ui-design.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": ".",
+          "to": "skills/mobile/mobile-app-ui-design",
+          "include": [
+            "SKILL.md",
+            "references/"
+          ]
+        }
+      ],
+      "cacheName": "mobile-app-ui-design"
+    },
+    {
+      "id": "impeccable",
+      "url": "https://github.com/pbakaus/impeccable.git",
+      "mode": "review",
+      "mappings": [
+        {
+          "from": "plugin/skills/impeccable",
+          "to": "skills/design/impeccable"
+        }
+      ],
+      "alsoReview": [
+        "skills/mobile/impeccable-rn"
+      ],
+      "reason": "OpenCode/Codex-adapted fork and curated RN fork: manual three-way intake",
+      "cacheName": "impeccable"
+    }
+  ]
+}

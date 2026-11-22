@@ -1,6 +1,6 @@
 # Pstack (skills-only)
 
-Vendored from [`michael-denyer/pstack-claude`](https://github.com/michael-denyer/pstack-claude), commit `0dcb9cc049764a4a11aaf3aa32ae064832ee8ac9` (2026-11-09 audit). Original framework by Lauren Tan; Cursor team-kit and Thermos work retains its notices in `NOTICE-skills.md` and the three neighboring MIT license files.
+Vendored from [`michael-denyer/pstack-claude`](https://github.com/michael-denyer/pstack-claude), commit `d4a3f166b64e61ce0bbbb530238d3f6d13c772f2` (2026-11-22 audit, v0.9.147). Original framework by Lauren Tan; Cursor team-kit and Thermos work retains its notices in `NOTICE-skills.md` and the three neighboring MIT license files.
 
 All 67 upstream skill directories are preserved together because playbooks and principles refer to siblings with paths such as `../<skill>/SKILL.md`. Only 65 have discovery links in Codex/OpenCode. The names `tdd` and `teach` intentionally keep their Matt Pocock implementations in the user's shared discovery directories. Pstack's own copies remain here for internal references.
 

@@ -50,7 +50,7 @@ test("all explicitly named route skills are installed", () => {
     "thermo-nuclear-code-quality-review", "thermo-nuclear-review",
     "create-verification-skill", "maintain-verification-skill",
     "doc-system", "technical-writing", "academic-notes", "notes-vault",
-    "wizard", "find-skills", "humanizer", "deslop",
+    "wizard", "find-skills", "skill-updater", "humanizer", "deslop",
     "no-use-effect", "no-commit-secrets", "poteto-mode",
   ];
   for (const name of needed) {
@@ -82,7 +82,7 @@ test("no mutually exclusive default pairs in the route policy", () => {
 });
 
 test("Codex links point to the canonical skill files", () => {
-  for (const name of ["cam-route", "ai-native-workflow"]) {
+  for (const name of ["cam-route", "ai-native-workflow", "skill-updater"]) {
     const alias = join(root, "codex/.agents/skills", name);
     assert.ok(lstatSync(alias).isSymbolicLink(), `Not a symlink: ${alias}`);
     assert.equal(realpathSync(alias), dirname(globalSkills.get(name)));

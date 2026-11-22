@@ -5,8 +5,8 @@
 - Upstream: `pbakaus/impeccable`
 - Tipo: fork curado, no espejo funcional
 - Base upstream revisada: `c0f495212236129c2e92aaf7714a3a9914569d13`
-- Último upstream revisado: `f866ce13beb3a065fabfce90f8c784eedad84117` (4.8.1)
-- Fecha de revisión: 2026-11-09
+- Último upstream revisado: `b49177d32788f2dc585c42831d845dacf1ebed2c` (4.10.0)
+- Fecha de revisión: 2026-11-22
 - Licencia declarada por el fork: Apache-2.0; conservar notices del upstream si se redistribuyen archivos derivados.
 - Resultado de revisión: importados criterios nativos de Operate/Read,
   crítica sin detector web, inspección de estados interactivos, restauración
@@ -15,6 +15,12 @@
 - Revisión 2026-11-09: el delta 4.7.1 → 4.8.1 se concentra en el launcher,
   checksums, live browser, hooks y flujo de decisiones/documentación de comps.
   No se importan cambios: no modifican los contratos nativos de este fork.
+- Revisión 2026-11-22: el delta 4.8.1 → 4.10.0 agrega captura y revisión
+  de motion web, nuevas referencias de dirección y rúbricas, y guardado de
+  auditorías con el launcher. El guardado requiere un launcher que este fork
+  deliberadamente excluye; las reglas nativas de accesibilidad, gestos y
+  reduced motion ya están contempladas. No se importa código web ni se
+  introduce dependencia de launcher en RN.
 
 ## Qué se importa
 
