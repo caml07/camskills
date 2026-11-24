@@ -21,11 +21,23 @@ Rutas inteligentes, workflows verificables y una instalación que respeta tu ent
 
 ## Quick start
 
+**Linux / macOS:**
+
 ```bash
 git clone https://github.com/caml07/camskills.git
 cd camskills
 ./setup
 ```
+
+**Windows (PowerShell o CMD):** instala Python 3.9 o superior y activa el **Modo de desarrollador** para poder crear enlaces simbólicos con tu cuenta.
+
+```powershell
+git clone -c core.symlinks=true https://github.com/caml07/camskills.git
+cd camskills
+.\setup.cmd
+```
+
+En Windows, sustituye `./setup` por `.\setup.cmd` en los ejemplos.
 
 Abre el menú interactivo, escoge un perfil y selecciona **Codex**, **OpenCode** o ambos. No necesita sudo ni instala dependencias de terceros. Si tienes [gum](https://github.com/charmbracelet/gum), el menú usa un selector TUI; sin gum sigue funcionando con un menú de texto.
 

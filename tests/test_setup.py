@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SETUP = ROOT / "setup"
+SETUP = ROOT / ("setup.cmd" if os.name == "nt" else "setup")
 
 
 class SetupTests(unittest.TestCase):
@@ -31,8 +31,8 @@ class SetupTests(unittest.TestCase):
         })
 
     def run_setup(self, *args, expected=0, script=SETUP):
-        proc = subprocess.run([str(script), *args], cwd=ROOT, env=self.env,
-                              text=True, capture_output=True, check=False)
+        proc = subprocess.run([str(script), *args], cwd=self.temp.name, env=self.env,
+                              encoding="utf-8", capture_output=True, check=False)
         self.assertEqual(proc.returncode, expected,
                          f"argv={args} exit={proc.returncode}\n{proc.stdout}\n{proc.stderr}")
         return proc.stdout
@@ -98,10 +98,11 @@ class SetupTests(unittest.TestCase):
     def test_broken_link_is_preserved_without_replace(self):
         path = self.codex_dir / "doc-system"
         path.parent.mkdir(parents=True)
-        path.symlink_to("/no/such/skill")
+        path.symlink_to(self.codex_dir / "absent", target_is_directory=True)
+        original_target = os.readlink(path)
         self.run_setup("install", "--skill", "doc-system",
                        "--agent", "codex", "-y", expected=2)
-        self.assertEqual(os.readlink(path), "/no/such/skill")
+        self.assertEqual(os.readlink(path), original_target)
         self.run_setup("install", "--skill", "doc-system",
                        "--agent", "codex", "--replace", "-y")
         self.assertEqual(path.resolve(), ROOT / "skills/workflow/doc-system")
@@ -124,6 +125,7 @@ class SetupTests(unittest.TestCase):
         self.assertIn("require --yes", result)
         self.assertFalse(self.open_dir.exists())
 
+    @unittest.skipIf(os.name == "nt", "The legacy launcher requires Bash")
     def test_legacy_installer_shim_works(self):
         self.run_setup("--skill", "cam-route", "--agent", "opencode", "-y",
                        script=ROOT / "install.sh")

@@ -16,6 +16,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parent.parent
+LAUNCHER = r".\setup.cmd" if os.name == "nt" else "./setup"
 CATALOG_ROOT = ROOT / "skills"
 HOME = Path.home()
 OPENCODE_DIR = Path(os.environ.get("CAMSKILLS_OPENCODE_DIR") or
@@ -313,6 +314,9 @@ def mutate(command: str, names: list[str], agents: list[str],
         except (OSError, shutil.Error) as exc:
             failed += 1
             line("bad", f"{agent}/{dest.name}: {exc}")
+            if getattr(exc, "winerror", None) == 1314:
+                line("info", "Enable Windows Developer Mode to create symbolic links, then retry.")
+                break
 
     line("ok", f"{done} {('links created' if command == 'install' else 'links removed')}.")
     if backup_dir:
@@ -406,8 +410,8 @@ def guided_action(cmd: str, args: argparse.Namespace,
 def run_interactive(args: argparse.Namespace, entries: dict[str, Path],
                     groups: dict[str, list[str]], duplicates: list[str]) -> int:
     if not HAS_TTY:
-        print("Run './setup install --profile core --agent both --yes' for unattended setup.")
-        print("Run './setup --help' for all commands.")
+        print(f"Run '{LAUNCHER} install --profile core --agent both --yes' for unattended setup.")
+        print(f"Run '{LAUNCHER} --help' for all commands.")
         return 0
     while True:
         heading("AGENT SKILL MANAGER", f"{len(entries)} skills  /  Codex + OpenCode  /  no sudo")
@@ -453,7 +457,7 @@ def show_help() -> None:
     CAMSKILLS_OPENCODE_DIR   OpenCode skills folder
     CAMSKILLS_CODEX_DIR      Codex shared skills folder
     XDG_STATE_HOME          Backup state parent
-""")
+""".replace("./setup", LAUNCHER))
 
 
 def main() -> int:

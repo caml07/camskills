@@ -1,2 +1,2 @@
 # Windows batch launchers intentionally use CRLF line endings.
-*.cmd whitespace=cr-at-eol
+*.cmd text eol=crlf whitespace=cr-at-eol

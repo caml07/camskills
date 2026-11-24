@@ -8,16 +8,29 @@ plugins, hooks ni los repositorios de tus proyectos.
 
 - Git para obtener y actualizar el checkout.
 - Python **3.9 o superior**.
-- Bash para el lanzador `./setup`.
-- Linux/macOS; en Windows la creación de symlinks depende de permisos del
-  sistema y no está validada. Si no está disponible, usa la CLI
-  [`skills`](https://github.com/vercel-labs/skills).
+- Linux/macOS: Bash para `./setup`.
+- Windows: PowerShell o CMD para `.\setup.cmd`, con Python disponible como
+  `python` o `py -3`. Activa el **Modo de desarrollador** para que Git y
+  Python puedan crear enlaces simbólicos sin elevar la terminal.
 
 [`gum`](https://github.com/charmbracelet/gum) es opcional. Si existe y hay una
 terminal interactiva, el selector se presenta como menú TUI. Si no, muestra un
 menú numerado. No es necesario instalar gum para ejecutar el setup.
 
 ## Primer uso
+
+En Windows, clona con soporte para enlaces y abre el menú:
+
+```powershell
+git clone -c core.symlinks=true https://github.com/caml07/camskills.git
+cd camskills
+.\setup.cmd
+```
+
+En los demás ejemplos de esta guía, usa `.\setup.cmd` en lugar de `./setup`.
+Por ejemplo, `.\setup.cmd install --profile core --dry-run` muestra el plan.
+
+En Linux/macOS:
 
 ```bash
 git clone https://github.com/caml07/camskills.git
