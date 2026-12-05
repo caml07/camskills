@@ -45,7 +45,7 @@ Abre el menú interactivo, escoge un perfil y selecciona **Codex**, **OpenCode**
 ╭──────────────────────────────────────────────────╮
 │  CAMSKILLS   /   AGENT SKILL MANAGER             │
 ╰──────────────────────────────────────────────────╯
-  142 skills / Codex + OpenCode / no sudo
+  143 skills / Codex + OpenCode / no sudo
 
   › Install / Sync
     Browse catalog
@@ -87,7 +87,7 @@ La ejecución sin terminal requiere `-y` para instalar o quitar enlaces.
 | **Pstack** | Verificación avanzada, agentes, principios y revisión Thermo-Nuclear. |
 | **Everything** | Todas las skills del catálogo, sin instalar alias duplicados. |
 
-El catálogo contiene **142 skills únicas** agrupadas en `engineering`, `design`, `mobile`, `workflow` y `pstack`. La distribución original de Pstack incluye 67; sus versiones de `tdd` y `teach` quedan internas y prevalecen las variantes ya curadas.
+El catálogo contiene **143 skills únicas** agrupadas en `engineering`, `design`, `mobile`, `workflow` y `pstack`. La distribución original de Pstack incluye 68; sus versiones de `tdd` y `teach` quedan internas y prevalecen las variantes ya curadas.
 
 [**Ver el catálogo completo**](docs/CATALOG.md) · [**Ver procedencia y versiones**](UPSTREAM.md)
 

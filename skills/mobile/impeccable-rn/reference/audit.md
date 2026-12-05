@@ -20,7 +20,7 @@ No ejecutar browser tooling ni evaluar HTML/CSS. El detector del upstream lee ma
 2. Revisar source con ubicación exacta `archivo:línea`.
 3. Usar evidencia renderizada solo si existe simulator/emulator/device; no inventarla.
 4. Separar defecto confirmado de evidencia faltante.
-5. Reportar únicamente problemas que cambien una decisión.
+5. Reportar únicamente problemas que cambien una decisión. Dar a cada hallazgo un ID estable (F1, F2, …); no agrupar defectos independientes. En una revisión posterior, verificar cada ID previo y marcarlo como corregido, parcial, abierto o no comprobado, sin asumir que desapareció por no detectarlo de nuevo.
 
 Al revisar sliders, superficies de arrastre o tiras de controles desplazables,
 probar el gesto táctil cuando exista un device o emulator. Confirmar que no
@@ -34,7 +34,7 @@ evidencia usada; un layout renderizado no prueba el gesto.
 ## Resumen
 
 ## Hallazgos
-- [P0|P1|P2|P3] Título
+- [F1 · P0|P1|P2|P3] Título
   - Ubicación: `src/...:42`
   - Impacto: qué usuario o flujo afecta
   - Evidencia: qué se observó

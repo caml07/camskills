@@ -111,7 +111,7 @@ class SetupTests(unittest.TestCase):
         output = self.run_setup("install", "--profile", "all", "--dry-run",
                                 "--agent", "codex")
         count = int(re.search(r"(\d+) selected skills", output).group(1))
-        self.assertEqual(count, 142)
+        self.assertEqual(count, 143)
         self.run_setup("install", "--profile", "pstack", "--agent", "codex", "-y")
         self.assertEqual((self.codex_dir / "tdd").resolve(),
                          ROOT / "skills/engineering/tdd")

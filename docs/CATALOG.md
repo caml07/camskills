@@ -48,12 +48,12 @@ Los skills se organizan en `skills/` por **categoría** (cada skill es una carpe
 
 ### `pstack/` — Workflows rigurosos para agentes
 
-Colección de 67 skills de Pstack (port de `michael-denyer/pstack-claude`) con
+Colección de 68 skills de Pstack (port de `michael-denyer/pstack-claude`) con
 principios de ingeniería, diagnóstico, arquitectura, revisión de código y
 verificación. Incluye `poteto-mode`, `thermo-nuclear-code-quality-review`,
-`thermo-nuclear-review` y `thermos`.
+`thermo-nuclear-review`, `thermos` y `reframe` (vocabulario experto por invocación explícita).
 
-- Codex y OpenCode exponen 65 skills de forma individual.
+- Codex y OpenCode exponen 66 skills de forma individual.
 - `tdd` y `teach` de Pstack se conservan solo dentro de la colección: no
   sustituyen las versiones existentes de Matt Pocock.
 - Instalación **skills-only**: no hay hooks de inicio, enrutamiento automático,

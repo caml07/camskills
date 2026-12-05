@@ -31,7 +31,7 @@ node --test scripts/check-cam-route.mjs
 `skill-creator` is intentionally omitted: Codex includes its own
 `$skill-creator`, which avoids two skills with the same name in its selector.
 
-Pstack is available as a skills-only collection with 65 discoverable entries.
+Pstack is available as a skills-only collection with 66 discoverable entries.
 The `tdd` and `teach` aliases retain the existing Matt Pocock implementations;
 their Pstack counterparts remain as internal references under
 `skills/pstack/`. Native Pstack hooks and subagents are not enabled.

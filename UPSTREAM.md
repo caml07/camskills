@@ -48,7 +48,7 @@
 | academic-notes | psistema/caml07 | own | — | edición directa |
 | notes-vault | psistema/caml07 | own | — | edición directa |
 | osf-vault | psistema/caml07 | own | — | edición directa |
-| pstack/* | Lauren Tan / Cursor, port de Michael Denyer | third-party (skills-only) | `michael-denyer/pstack-claude` @ `d4a3f16` (`plugins/pstack/skills`) | Sincronizar con skill-updater; conservar notices/licencias, no instalar hooks globales, no reemplazar `tdd` ni `teach` |
+| pstack/* | Lauren Tan / Cursor, port de Michael Denyer | third-party (skills-only) | `michael-denyer/pstack-claude` @ `12c3120` (`plugins/pstack/skills`) | Sincronizar con skill-updater; conservar notices/licencias, no instalar hooks globales, no reemplazar `tdd` ni `teach` |
 | opencode-skill-creator | antongulin | plugin | npm `opencode-skill-creator` | checkout en `~/Projects/opencode-skill-creator`; actualizar paquete en `plugins` |
 | ponytail | @dietrichgebert | plugin | npm | actualizar paquete en `plugins` |
 | skill-creator | psistema/caml07 | own | — | edición directa |
@@ -228,3 +228,36 @@ Additional upstream audit 2026-11-22:
   It checks remote revisions, reconciles only safe changes with backups, blocks
   conflicts and requires explicit fork intake. No commits, pushes or npm plugin
   installations were performed as part of this audit.
+
+Additional upstream audit 2026-12-05:
+
+- Updated Pstack from `d4a3f166b64e61ce0bbbb530238d3f6d13c772f2` to
+  `12c312016126ccb7243fb2e8103580ffbb1e0dde` (v0.9.177): 94 updater
+  file operations, including watch-pr, transcript indexing, unattended-work
+  guidance and principle agent metadata. Added the stable `reframe` skill
+  by explicit intake; 68 vendored and 66 discoverable Pstack skills. Kept
+  MIT licenses and Matt Pocock `tdd`/`teach` aliases; no native hooks installed.
+- Updated Expo from `88d9bd79f3fa8452a778fbac65bae162c0b32ce4` to
+  `1223b9b2e3e2081f6728369472601990515d9c58` (49 operations), including
+  EAS simulator references and safer preview links. Preserved OSS/paid
+  description prefixes and legacy adapters. The new experimental
+  `expo-mascot` was not added: it is a separate Rive/art workflow outside
+  the existing selected collection.
+- Updated Matt Pocock from `abeeaf95660ba9e8b7c753eb38f441ca707a8823` to
+  `f72828b1963140a33111a18bb3c4c64ebac305bc` (17 operations), including
+  delegation, domain-modeling formats, handoff and workflow guidance.
+- Advanced Vercel Skills from `57217cf86ba38148a57af9e90d14a4c049558330` to
+  `71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862`; selected files were unchanged.
+  Vercel Agent Skills, Humanizer, Junior-to-Senior, Security Audit and
+  Mobile App UI Design remain at their pinned revisions.
+- Manually reconciled Impeccable `b49177d32788f2dc585c42831d845dacf1ebed2c`
+  to `fd00b34ef636a3b69b82e500b18370664dc9274e` (skill 4.13.1, engine
+  0.1.35). Preserved Codex/OpenCode adapters; restored five missing playbook
+  references and included upstream Apache license/notice. RN fork now
+  tracks individual findings (2.1.1-rn-curated) without adding web or CLI
+  dependencies; see its FORK.md.
+- Applied 160 automatic operations using the existing updater after a
+  successful dry run. Backups retained under `~/.local/state/camskills/upstream-backups/`.
+  Updated Cam Route for explicit `reframe` use and repaired an outdated
+  Codex EAS App Stores copy with the installer's backup-and-link flow.
+  Preserved the pre-existing uncommitted doc-system edit separately.

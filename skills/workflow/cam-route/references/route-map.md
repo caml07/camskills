@@ -8,6 +8,7 @@ solo cuando la fase correspondiente los necesite.
 | --- | --- | --- | --- |
 | Pregunta factual breve, explicación, traducción | Responder sin skill | Ninguno | No ejecutar CamSkills como ritual |
 | Investigación técnica actual, comparación | `research` | `context7-mcp` si hay API/SDK | No crear docs si solo se pide respuesta |
+| Aprender el vocabulario experto de un problema (`/reframe`) | `reframe` | Ninguno | Invocación explícita; no confundir con `grilling` ni reescribir el plan sin pedirlo |
 | Aterrizar una idea ambigua | `grilling` | `junior-to-senior` después del plan | Para decisiones documentadas usa `grill-with-docs` en lugar de `grilling` |
 | Diseño de arquitectura o modelo de dominio | `codebase-design` | `domain-modeling`, `junior-to-senior` si existe un plan | No iniciar implementación sin solicitarla |
 | Implementar una feature o refactor | `ai-native-workflow` | Skill específica de stack en su fase | Ver `../ai-native-workflow/SKILL.md` |

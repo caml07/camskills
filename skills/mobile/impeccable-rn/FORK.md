@@ -5,8 +5,8 @@
 - Upstream: `pbakaus/impeccable`
 - Tipo: fork curado, no espejo funcional
 - Base upstream revisada: `c0f495212236129c2e92aaf7714a3a9914569d13`
-- Último upstream revisado: `b49177d32788f2dc585c42831d845dacf1ebed2c` (4.10.0)
-- Fecha de revisión: 2026-11-22
+- Último upstream revisado: `fd00b34ef636a3b69b82e500b18370664dc9274e` (4.13.1)
+- Fecha de revisión: 2026-12-05
 - Licencia declarada por el fork: Apache-2.0; conservar notices del upstream si se redistribuyen archivos derivados.
 - Resultado de revisión: importados criterios nativos de Operate/Read,
   crítica sin detector web, inspección de estados interactivos, restauración
@@ -21,6 +21,13 @@
   deliberadamente excluye; las reglas nativas de accesibilidad, gestos y
   reduced motion ya están contempladas. No se importa código web ni se
   introduce dependencia de launcher en RN.
+
+- Revisión 2026-12-05: el delta 4.10.0 → 4.13.1 añade IDs individuales y
+  seguimiento de hallazgos a la crítica. Se adapta este criterio al reporte
+  RN sin puntuaciones obligatorias, persistencia CLI ni detector web. El
+  cambio en audit.native.md solo cambia la serialización de metadatos del
+  launcher; las nuevas reglas de foundations, live, comps y browser se
+  mantienen excluidas.
 
 ## Qué se importa
 

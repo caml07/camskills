@@ -41,7 +41,7 @@ PROFILE_LABELS = {
     "web": "Web + Design - frontend and UI workflows",
     "mobile": "Mobile      - Expo and React Native",
     "engineering": "Engineering - planning, implementation and code review",
-    "pstack": "Pstack      - advanced agent workflows (65 public)",
+    "pstack": "Pstack      - advanced agent workflows (66 public)",
     "all": "Everything  - all skills, without duplicate aliases",
     "custom": "Custom      - choose categories",
 }

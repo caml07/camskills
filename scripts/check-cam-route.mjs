@@ -51,7 +51,7 @@ test("all explicitly named route skills are installed", () => {
     "create-verification-skill", "maintain-verification-skill",
     "doc-system", "technical-writing", "academic-notes", "notes-vault",
     "wizard", "find-skills", "skill-updater", "humanizer", "deslop",
-    "no-use-effect", "no-commit-secrets", "poteto-mode",
+    "no-use-effect", "no-commit-secrets", "poteto-mode", "reframe",
   ];
   for (const name of needed) {
     assert.ok(globalSkills.has(name), `Not installed: ${name}`);
