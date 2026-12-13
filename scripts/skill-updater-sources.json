@@ -2,6 +2,19 @@
   "schema": 1,
   "sources": [
     {
+      "id": "ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail.git",
+      "mode": "mirror",
+      "mappings": [
+        {
+          "from": "skills",
+          "to": "skills/ponytail",
+          "exclude": ["plugin.json"]
+        }
+      ],
+      "cacheName": "ponytail"
+    },
+    {
       "id": "pstack",
       "url": "https://github.com/michael-denyer/pstack-claude.git",
       "mode": "mirror",

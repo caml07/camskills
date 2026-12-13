@@ -80,9 +80,10 @@ realiza la reconciliación automáticamente.
 
 Las skills originales (`cam-route`, `ai-native-workflow`, `doc-system`,
 etc.) no se sincronizan desde repositorios ajenos. Para software que se
-instala como plugin, por ejemplo Ponytail u OpenCode Skill Creator, evalúa
-las versiones e instalación por separado: no forman parte del paquete
-`skills-only`.
+instala como plugin, por ejemplo OpenCode Skill Creator o el adaptador npm
+de Ponytail, evalúa las versiones e instalación por separado. La colección
+Ponytail `skills-only` sí forma parte del manifiesto Git: conserva sus
+adaptaciones portables y no reinstales el plugin ni sus hooks.
 
 ## Verificación y cierre
 
