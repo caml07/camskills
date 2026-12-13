@@ -111,12 +111,23 @@ class SetupTests(unittest.TestCase):
         output = self.run_setup("install", "--profile", "all", "--dry-run",
                                 "--agent", "codex")
         count = int(re.search(r"(\d+) selected skills", output).group(1))
-        self.assertEqual(count, 143)
+        self.assertEqual(count, 150)
         self.run_setup("install", "--profile", "pstack", "--agent", "codex", "-y")
         self.assertEqual((self.codex_dir / "tdd").resolve(),
                          ROOT / "skills/engineering/tdd")
         self.assertEqual((self.codex_dir / "teach").resolve(),
                          ROOT / "skills/engineering/teach")
+
+    def test_ponytail_category_links_all_seven_portable_skills(self):
+        self.run_setup("install", "--category", "ponytail", "--agent", "both", "-y")
+        for name in ("ponytail", "ponytail-audit", "ponytail-debt", "ponytail-gain",
+                     "ponytail-help", "ponytail-review", "ponytail-task-to-pr"):
+            source = ROOT / "skills/ponytail" / name
+            self.assertTrue((source / "LICENSE").is_file())
+            for agent in (self.open_dir, self.codex_dir):
+                self.assertEqual((agent / name).resolve(), source)
+        self.assertIn("disable-model-invocation: true",
+                      (self.codex_dir / "ponytail-task-to-pr/SKILL.md").read_text())
 
     def test_invalid_selection_and_noninteractive_write(self):
         self.run_setup("install", "--category", "unknown", "-y", expected=2)
