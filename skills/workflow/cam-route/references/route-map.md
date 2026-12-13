@@ -19,7 +19,12 @@ solo cuando la fase correspondiente los necesite.
 | Pruebas de comportamiento reales / crear driver | `create-verification-skill` | `maintain-verification-skill` solo si ya existe un mapa que mantener | El driver va dentro del proyecto, no del vault global |
 | Review de un diff contra especificación/estándares | `code-review` | `security-audit` si hay superficie sensible | No ejecutar Thermo-Nuclear sin objetivo estructural |
 | Mantenibilidad, spaghetti, grandes refactors | `thermo-nuclear-code-quality-review` | `deslop` cuando se solicita limpiar el diff | `thermos` solo con subagentes disponibles y doble revisión requerida |
-| Auditoría de seguridad | `security-audit` | `code-review` únicamente si también se pide revisar el diff | Auditoría integral solo por petición explícita |
+| Solución mínima, YAGNI, modo lazy | `ponytail` | `ai-native-workflow` si hay implementación | Mantener pruebas y contratos; no duplicar la revisión con `deslop` |
+| Revisión de complejidad y calidad estilo Ponytail | `ponytail-review` para diff; `ponytail-audit` para repo | Ninguno por defecto | No duplicar reviews equivalentes; solo lectura |
+| Deuda, métricas o ayuda de Ponytail | `ponytail-debt`, `ponytail-gain` o `ponytail-help` según la pregunta | Ninguno | No inventar ahorros del repo |
+| Tarea a PR con Ponytail | `ponytail-task-to-pr` | `ponytail-review` en su fase | Solo por invocación explícita y aprobación de los efectos remotos |
+| Revisión de seguridad de un diff o PR | `security-audit` | `code-review` solo si también se piden criterios de spec o convenciones | Usar diff review acotado; no iniciar auditoría integral |
+| Auditoría de seguridad | `security-audit` | `code-review` únicamente si también se pide revisar el diff | Auditoría integral solo por petición explícita; usar el flujo unit review salvo que se solicite la auditoría de seis fases |
 | Documentación técnica | `doc-system` | `technical-writing` si hace falta pulir redacción técnica | No `research` si las fuentes ya están en el repo |
 | Notas de asignaturas / Obsidian académico | `academic-notes` | `notes-vault` solo para nota atómica no cubierta | No mezclar dos gestores de la misma nota |
 | Nota general del vault / conocimiento permanente | `notes-vault` | `doc-system` si se trata de documentación técnica de repo | Respetar la ruta del vault |
@@ -62,8 +67,9 @@ comprobaciones mínimas no autoriza afirmar que algo quedó verificado.
 - **Mantenimiento:** `maintain-verification-skill` solo cuando el
   mapa de funcionalidades está desactualizado o se pide auditarlo.
 - **Calidad y commits:** `deslop` corrige el diff de manera puntual.
-  Ponytail puede ayudar en OpenCode si está habilitado; no se considera
-  un gate universal. `no-commit-secrets` se comprueba antes de cualquier
+  `ponytail` ayuda a elegir el cambio mínimo completo en cualquier agente;
+  `ponytail-review` no es una pasada obligatoria ni se duplica con reviews
+  equivalentes. `no-commit-secrets` se comprueba antes de cualquier
   commit **solicitado**. Al editar React o React Native, se aplica
   `no-use-effect` como restricción existente.
 - **Pstack:** `poteto-mode` solo por petición explícita; no es la ruta

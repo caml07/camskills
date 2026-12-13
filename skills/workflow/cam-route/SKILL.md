@@ -88,9 +88,12 @@ cargar, usa las herramientas presentes y declara la limitación.
   dentro de CamSkills. Los plugins npm, hooks y configuraciones de agentes
   requieren un flujo aparte y autorización pertinente; una actualización
   de skill nunca los habilita por implicación.
-- Ponytail es un plugin de OpenCode, no una skill portable para Codex.
-  Si está presente, úsalo con su modo lazy en fases de calidad.
-  En otros runtimes, usa `deslop` u otra revisión disponible.
+- Ponytail está disponible como colección skills-only en cualquier agente.
+  Usa `ponytail` para cambios mínimos completos o cuando se pida modo lazy;
+  `ponytail-review` o `ponytail-audit` para una revisión enfocada en calidad
+  y complejidad. No dupliques pasadas equivalentes con `deslop` o Pstack.
+  `ponytail-task-to-pr` solo por invocación explícita y aprobación de los
+  efectos remotos. No necesita el plugin de OpenCode ni hooks.
 
 ## 4. Entregar una decisión clara
 

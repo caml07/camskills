@@ -52,6 +52,8 @@ test("all explicitly named route skills are installed", () => {
     "doc-system", "technical-writing", "academic-notes", "notes-vault",
     "wizard", "find-skills", "skill-updater", "humanizer", "deslop",
     "no-use-effect", "no-commit-secrets", "poteto-mode", "reframe",
+    "ponytail", "ponytail-review", "ponytail-audit", "ponytail-debt",
+    "ponytail-gain", "ponytail-help", "ponytail-task-to-pr",
   ];
   for (const name of needed) {
     assert.ok(globalSkills.has(name), `Not installed: ${name}`);
@@ -82,7 +84,9 @@ test("no mutually exclusive default pairs in the route policy", () => {
 });
 
 test("Codex links point to the canonical skill files", () => {
-  for (const name of ["cam-route", "ai-native-workflow", "skill-updater"]) {
+  for (const name of ["cam-route", "ai-native-workflow", "skill-updater",
+    "ponytail", "ponytail-review", "ponytail-audit", "ponytail-debt",
+    "ponytail-gain", "ponytail-help", "ponytail-task-to-pr"]) {
     const alias = join(root, "codex/.agents/skills", name);
     assert.ok(lstatSync(alias).isSymbolicLink(), `Not a symlink: ${alias}`);
     assert.equal(realpathSync(alias), dirname(globalSkills.get(name)));
