@@ -71,6 +71,7 @@ También puedes elegir una categoría o una o varias skills:
 ```bash
 ./setup install --category workflow --agent codex -y
 ./setup install --category design --category engineering --agent both -y
+./setup install --category ponytail --agent both -y
 ./setup install --skill cam-route --skill doc-system --agent opencode -y
 ```
 
