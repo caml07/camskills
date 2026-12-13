@@ -98,9 +98,10 @@ Elige revisiones que cubran **preguntas diferentes**:
   `security-audit` para superficie de seguridad. No todos a la vez
   por defecto. `thermos` requiere paralelismo real y modelos/agentes
   disponibles; en skills-only no está garantizado.
-- OpenCode: Ponytail puede ayudar en su modo lazy cuando el plugin
-  esté cargado. No supongas que existe en Codex ni impongas sus
-  pasadas sobre una revisión equivalente.
+- `ponytail` (skills-only) puede ayudar a reducir complejidad desde la
+  implementación en cualquier agente. Usa `ponytail-review` cuando su
+  enfoque aporte valor; no repitas una revisión equivalente de Pstack,
+  `code-review` o `deslop`. No necesita plugins ni hooks.
 - Una revisión independiente **no sustituye** ejecutar la app ni probar
   estados reales. Si las revisiones discrepan, resuelve con evidencia;
   no uses conteos de aprobaciones como prueba de corrección.
