@@ -48,9 +48,9 @@
 | academic-notes | psistema/caml07 | own | — | edición directa |
 | notes-vault | psistema/caml07 | own | — | edición directa |
 | osf-vault | psistema/caml07 | own | — | edición directa |
-| pstack/* | Lauren Tan / Cursor, port de Michael Denyer | third-party (skills-only) | `michael-denyer/pstack-claude` @ `12c3120` (`plugins/pstack/skills`) | Sincronizar con skill-updater; conservar notices/licencias, no instalar hooks globales, no reemplazar `tdd` ni `teach` |
+| pstack/* | Lauren Tan / Cursor, port de Michael Denyer | third-party (skills-only) | `michael-denyer/pstack-claude` @ `6ebb13a` (`plugins/pstack/skills`) | Sincronizar con skill-updater; conservar notices/licencias, no instalar hooks globales, no reemplazar `tdd` ni `teach` |
 | opencode-skill-creator | antongulin | plugin | npm `opencode-skill-creator` | checkout en `~/Projects/opencode-skill-creator`; actualizar paquete en `plugins` |
-| ponytail | @dietrichgebert | plugin | npm | actualizar paquete en `plugins` |
+| ponytail/* | DietrichGebert | third-party (skills-only) | `DietrichGebert/ponytail` @ `5cc6136` | Actualizar con skill-updater; preservar adaptaciones portables y licencia MIT. No instalar el plugin npm. |
 | skill-creator | psistema/caml07 | own | — | edición directa |
 | tanstack-query | psistema/caml07 | own | — | edición directa |
 | test-first | psistema/caml07 | own | — | edición directa |
@@ -261,3 +261,60 @@ Additional upstream audit 2026-12-05:
   Updated Cam Route for explicit `reframe` use and repaired an outdated
   Codex EAS App Stores copy with the installer's backup-and-link flow.
   Preserved the pre-existing uncommitted doc-system edit separately.
+
+Upstream audit 2026-12-12 (2026-12-13 UTC):
+
+- Pstack: `12c312016126ccb7243fb2e8103580ffbb1e0dde` ->
+  `6ebb13ae532cc41940b4b03a1034cb2bcf981fbb` (131 operations). Adds Lean
+  support to statechart, improves watch-pr and Codex goal/wake-up guidance,
+  and adds Freehand runtime mapping. Kept the skills-only distribution.
+- Expo: `1223b9b2e3e2081f6728369472601990515d9c58` ->
+  `6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f` (11 operations). SDK 59
+  migration references for calendar, contacts and media library, beta
+  detection, and EAS simulator network-request guidance.
+- Matt Pocock: `f72828b1963140a33111a18bb3c4c64ebac305bc` ->
+  `8497ce434abe59d36dc159ef47d46b4f84912c4f` (10 operations), including
+  TDD mock-drift guidance and workflow updates.
+- Vercel Agent Skills: `5a37a6329fbad3666c3207392a6a7c0110e92efb` ->
+  `18e8440f8e9eebe072fe1617bf19af957e942a97` (4 operations), including
+  the React Native compiled reference rename to REFERENCE.md.
+- Vercel Skills: `71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862` ->
+  `d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3` (no selected file changes).
+- Humanizer: `a32f24407364c74c812b43c15926d638bee1e072` ->
+  `5b35b0f0d205cdfc36fc3f07930ca5ed1751a2e3` (1 operation, v4.1.0),
+  preserving en dashes for numeric ranges and established notation.
+- Security Audit: `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` ->
+  `b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6` (74 operations). Introduces
+  scripted unit/diff reviews, threat models, context, dependency and
+  delegation workflows; full audits remain opt-in.
+- Junior-to-Senior and Mobile App UI Design remain at their pinned revisions.
+- Impeccable: manually reconciled from
+  `fd00b34ef636a3b69b82e500b18370664dc9274e` (4.13.1) to
+  `6a5c946804d4429fbc04662917b5f1d1cd276be9` (4.13.8, engine 0.1.42).
+  The review identifies 28 changed upstream files, including removal of
+  foundations.md and extensive launcher, live, critique and documentation
+  changes. Reapplied the portable skill-root placeholder and structured
+  question adapters; retained Codex metadata and updated the upstream
+  notice. The RN fork (2.1.2-rn-curated) adopts fixture freshness checks and
+  refinement/redesign distinctions without web tooling. Both forks backed
+  up under `~/.local/state/camskills/upstream-backups/20261213T054632964741Z-impeccable`.
+- Applied 231 automatic operations after a successful dry run. Backup:
+  `~/.local/state/camskills/upstream-backups/20261213T054126589445Z`.
+  Preserved the existing doc-system edit. No plugins or hooks installed.
+  Repository tests passed (18 Python, 5 route checks); doctor reported
+  133 linked skills per agent, no broken or conflicting links.
+
+- Ponytail: vendored the seven official skills at
+  `5cc61361772831d090f2f4c37129580d3be692ff` (the skills match npm 5.4.0,
+  commit `4b36f09c2754e7663f93afe1ee8b79b684e59356`). Each skill includes
+  the MIT license. Preserved the upstream review, audit, debt and explicit
+  task-to-PR workflows; adapted activation, help and benchmark source for
+  skills-only use. Added the Git mirror to the manifest and lock, Codex
+  aliases, catalog and Cam Route/AI Native Workflow policies. No automatic
+  hooks, persistent mode or native plugin commands are needed. The upstream
+  license and skill additions outside the selected seven require review.
+  On the local installation, linked all seven skills to both agents and
+  disabled only the old OpenCode npm plugin entry (5.3.2), with a config
+  backup at `~/.local/state/camskills/upstream-backups/20261213T054821399311Z-ponytail-plugin/`.
+  Other plugins, cached packages and user data were preserved. The new
+  skills replace automatic injection with explicit/contextual invocation.
