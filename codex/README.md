@@ -36,6 +36,10 @@ The `tdd` and `teach` aliases retain the existing Matt Pocock implementations;
 their Pstack counterparts remain as internal references under
 `skills/pstack/`. Native Pstack hooks and subagents are not enabled.
 
+Ponytail is also available as seven standalone skills. Invoke `$ponytail`,
+`$ponytail-review`, or `$ponytail-help`. No npm plugin or lifecycle hooks
+are required; use `ponytail-task-to-pr` only when explicitly requested.
+
 ## MCP
 
 Copy the optional Context7 block from `config.example.toml` into
