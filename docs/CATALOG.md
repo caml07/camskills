@@ -63,6 +63,24 @@ verificación. Incluye `poteto-mode`, `thermo-nuclear-code-quality-review`,
   desde OpenCode selecciona la skill correspondiente.
 - Procedencia, licencias y notas: [`skills/pstack/README.md`](../skills/pstack/README.md).
 
+### `ponytail/` — Desarrollo minimalista y calidad
+
+Las siete skills oficiales de Ponytail, con adaptaciones portables y licencia MIT.
+
+| Skill | Descripción |
+|-------|-------------|
+| `ponytail` | Cambio mínimo completo, YAGNI y pruebas proporcionales |
+| `ponytail-review` | Revisión de un diff, corrección, riesgo y complejidad |
+| `ponytail-audit` | Auditoría de calidad de un repositorio, sin cambios |
+| `ponytail-debt` | Inventario de shortcuts y deuda técnica |
+| `ponytail-gain` | Resultados del benchmark upstream, no ahorros inventados del repo |
+| `ponytail-help` | Guía de invocación portable |
+| `ponytail-task-to-pr` | Flujo a PR con revisión iterativa, solo por solicitud explícita |
+
+Instala con `./setup install --category ponytail --agent both -y`.
+No instala hooks, statusline ni plugin npm. Los niveles aplican al contexto
+activo y no se persisten entre sesiones.
+
 ### `engineering/` — Workflow general (mattpocock/skills, stack-agnostic)
 
 | Skill | Descripción |
