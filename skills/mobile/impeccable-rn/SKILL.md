@@ -5,7 +5,7 @@ description: >-
   visual existente y evidencia de código o dispositivo. Úsala para cambiar una
   pantalla, crear un flujo nuevo o auditar accesibilidad, rendimiento,
   plataformas y adaptación. No usa browser, HTML, CSS, CSP ni live preview web.
-version: 2.1.1-rn-curated
+version: 2.1.2-rn-curated
 user-invocable: true
 argument-hint: "[craft|audit] [target]"
 license: Apache-2.0
@@ -38,6 +38,11 @@ problema necesite.
 5. Hacer el cambio mínimo que corrige la causa, no una limpieza estética lateral.
 6. Verificar el estado afectado con el check disponible del proyecto. Si el cambio cruza plataforma, probar la plataforma afectada.
 
+Refinar conserva la identidad, el comportamiento y el contenido fuera del
+alcance. Un rediseño explícito puede reemplazar la identidad visual sin cambiar
+la tarea, los datos, las restricciones ni las convenciones nativas. No convertir
+un refinamiento en un rediseño ni imponer una estética contra el brief.
+
 No requiere entrevista, PRODUCT.md, screenshot, comp, subagente ni documento nuevo
 para cambiar un padding, copy, color tokenizado o estado pequeño.
 
@@ -52,7 +57,9 @@ para cambiar un padding, copy, color tokenizado o estado pequeño.
 
 ## `audit`: solo lectura
 
-1. Leer source y, si existe, evidencia de simulator/emulator/device.
+1. Leer source y, si existe, evidencia de simulator/emulator/device. Si no se
+   puede ejecutar, usar fixtures visuales versionados solo tras contrastarlos
+   con la ruta, tokens, componentes y variantes actuales; no prueban interacción.
 2. Revisar accesibilidad, rendimiento, tema/estados, conformidad iOS/Android y adaptación. El detector HTML/CSS de Impeccable no aplica a pantallas nativas: una ejecución sin hallazgos no demuestra que estén bien.
 3. Reportar solo hallazgos verificables: `[F1 · P0-P3]`, archivo/línea, impacto, evidencia y acción.
 4. Separar evidencia faltante de defecto confirmado.

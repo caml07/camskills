@@ -31,6 +31,8 @@ Para un producto de trabajo (Operate), priorizar la tarea y los controles nativo
 - Loading, empty, error, success u offline solo cuando el flujo los necesite.
 - Touch, back, teclado, font scale y lector de pantalla si son parte del target.
 - Simulator/emulator/device para diferencias nativas reales.
+- Si no se puede ejecutar, contrastar fixtures visuales versionados con
+  los componentes y tokens actuales; declarar los estados e interacciones no probados.
 - Inspeccionar en una pasada los tamaños y estados que se envían; corregir juntos los problemas observados y confirmar después, sin dar por probado el gesto por una imagen estática.
 
 Si algo no puede verificarse, decirlo. No sustituir evidencia por una puntuación.

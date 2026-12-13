@@ -5,8 +5,8 @@
 - Upstream: `pbakaus/impeccable`
 - Tipo: fork curado, no espejo funcional
 - Base upstream revisada: `c0f495212236129c2e92aaf7714a3a9914569d13`
-- Último upstream revisado: `fd00b34ef636a3b69b82e500b18370664dc9274e` (4.13.1)
-- Fecha de revisión: 2026-12-05
+- Último upstream revisado: `6a5c946804d4429fbc04662917b5f1d1cd276be9` (4.13.8)
+- Fecha de revisión: 2026-12-12
 - Licencia declarada por el fork: Apache-2.0; conservar notices del upstream si se redistribuyen archivos derivados.
 - Resultado de revisión: importados criterios nativos de Operate/Read,
   crítica sin detector web, inspección de estados interactivos, restauración
@@ -28,6 +28,11 @@
   cambio en audit.native.md solo cambia la serialización de metadatos del
   launcher; las nuevas reglas de foundations, live, comps y browser se
   mantienen excluidas.
+
+- Revisión 2026-12-12: 4.13.1 a 4.13.8. Se incorporan evidencia visual
+  versionada con comprobación de vigencia y la distinción entre refinamiento
+  y rediseño explícito. No se importan el launcher, hooks de Codex, comp-led
+  builds, browser, puntuaciones obligatorias ni persistencia CLI de informes.
 
 ## Qué se importa
 

@@ -18,7 +18,10 @@ No ejecutar browser tooling ni evaluar HTML/CSS. El detector del upstream lee ma
 
 1. Leer target, navegación, tokens, dependencias y componentes compartidos.
 2. Revisar source con ubicación exacta `archivo:línea`.
-3. Usar evidencia renderizada solo si existe simulator/emulator/device; no inventarla.
+3. Usar evidencia de simulator/emulator/device si existe. Si no se puede
+   ejecutar, inspeccionar capturas de regresión o fixtures visuales versionados
+   y contrastar su vigencia con el código, tokens y variantes actuales. No
+   atribuir a una captura estática evidencia de gestos, rendimiento o accesibilidad.
 4. Separar defecto confirmado de evidencia faltante.
 5. Reportar únicamente problemas que cambien una decisión. Dar a cada hallazgo un ID estable (F1, F2, …); no agrupar defectos independientes. En una revisión posterior, verificar cada ID previo y marcarlo como corregido, parcial, abierto o no comprobado, sin asumir que desapareció por no detectarlo de nuevo.
 
