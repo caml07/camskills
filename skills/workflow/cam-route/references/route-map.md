@@ -30,6 +30,7 @@ solo cuando la fase correspondiente los necesite.
 | Nota general del vault / conocimiento permanente | `notes-vault` | `doc-system` si se trata de documentación técnica de repo | Respetar la ruta del vault |
 | Diagnóstico de infraestructura, despliegue o migración | `wizard` cuando son pasos humanos | `security-audit` cuando hay seguridad; skill del stack si existe | No asumir autorización para producción |
 | Entrevista pedagógica o práctica de examen | Tutor socrático (sin pipeline) | `academic-notes` solo cuando se solicita guardar | No invocar TDD/reviews para estudiar |
+| Inspección estática de APK o binarios autorizados | `android-reverse-engineering` para APK; `bin-triage` para formato desconocido | `hex-view` para offsets; `show-me-your-work` para evidencia extensa | No ejecutar artefactos ni instalar dependencias sin autorización |
 | Descubrir nuevas skills | `find-skills` | Ninguno | Evaluar procedencia y evitar instalaciones duplicadas |
 | Actualizar o auditar las skills externas de CamSkills | `skill-updater` | `ai-native-workflow` solo si se cambia el código del updater | Respetar forks curados, overlays, licencias y SHAs; tocar `cam-route` al final |
 
