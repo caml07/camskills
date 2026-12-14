@@ -45,7 +45,7 @@ Abre el menú interactivo, escoge un perfil y selecciona **Codex**, **OpenCode**
 ╭──────────────────────────────────────────────────╮
 │  CAMSKILLS   /   AGENT SKILL MANAGER             │
 ╰──────────────────────────────────────────────────╯
-  150 skills / Codex + OpenCode / no sudo
+  153 skills / Codex + OpenCode / no sudo
 
   › Install / Sync
     Browse catalog
@@ -86,9 +86,10 @@ La ejecución sin terminal requiere `-y` para instalar o quitar enlaces.
 | **Engineering** | Especificaciones, arquitectura, implementación y code review. |
 | **Pstack** | Verificación avanzada, agentes, principios y revisión Thermo-Nuclear. |
 | **Ponytail** | Soluciones mínimas, revisión, auditoría y deuda técnica, sin plugin. |
+| **Reverse Engineering** | Análisis estático de APK y binarios autorizados. |
 | **Everything** | Todas las skills del catálogo, sin instalar alias duplicados. |
 
-El catálogo contiene **150 skills únicas** agrupadas en `engineering`, `design`, `mobile`, `workflow`, `pstack` y `ponytail`. La distribución original de Pstack incluye 68; sus versiones de `tdd` y `teach` quedan internas y prevalecen las variantes ya curadas. Ponytail aporta siete skills portables sin hooks ni plugin npm.
+El catálogo contiene **153 skills únicas** agrupadas en `engineering`, `design`, `mobile`, `workflow`, `pstack`, `ponytail` y `reverse`. La distribución original de Pstack incluye 68; sus versiones de `tdd` y `teach` quedan internas y prevalecen las variantes ya curadas. Ponytail aporta siete skills portables sin hooks ni plugin npm.
 
 [**Ver el catálogo completo**](docs/CATALOG.md) · [**Ver procedencia y versiones**](UPSTREAM.md)
 

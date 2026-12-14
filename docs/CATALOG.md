@@ -141,3 +141,13 @@ activo y no se persisten entre sesiones.
 
 Las fuentes, revisiones y licencias de cada skill están en [UPSTREAM.md](../UPSTREAM.md).
 Las implementaciones de Pstack están en [skills/pstack](../skills/pstack/README.md).
+
+### `reverse/` — Ingeniería inversa
+
+| Skill | Descripción |
+|---|---|
+| `android-reverse-engineering` | Análisis estático de paquetes Android con JADX y herramientas opcionales |
+| `bin-triage` | Identificación de formatos, entropía y firmas de binarios |
+| `hex-view` | Inspección de bytes y SHA-256 |
+
+Instala con `./setup install --category reverse --agent both -y`. Las dependencias externas no se instalan automáticamente.
