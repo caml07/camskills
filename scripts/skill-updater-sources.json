@@ -9,7 +9,9 @@
         {
           "from": "skills",
           "to": "skills/ponytail",
-          "exclude": ["plugin.json"]
+          "exclude": [
+            "plugin.json"
+          ]
         }
       ],
       "cacheName": "ponytail"
@@ -159,6 +161,36 @@
       ],
       "reason": "OpenCode/Codex-adapted fork and curated RN fork: manual three-way intake",
       "cacheName": "impeccable"
+    },
+    {
+      "id": "android-reverse-engineering",
+      "url": "https://github.com/SimoneAvogadro/android-reverse-engineering-skill.git",
+      "mode": "review",
+      "mappings": [
+        {
+          "from": "plugins/android-reverse-engineering/skills/android-reverse-engineering",
+          "to": "skills/reverse/android-reverse-engineering"
+        }
+      ],
+      "cacheName": "android-reverse-engineering",
+      "reason": "Portable curated adaptation; manually review upstream changes and licenses."
+    },
+    {
+      "id": "rekit",
+      "url": "https://github.com/batteryshark/rekit.git",
+      "mode": "review",
+      "mappings": [
+        {
+          "from": "skills/bin-triage",
+          "to": "skills/reverse/bin-triage"
+        },
+        {
+          "from": "skills/hex-view",
+          "to": "skills/reverse/hex-view"
+        }
+      ],
+      "cacheName": "rekit",
+      "reason": "Portable curated adaptation; manually review upstream changes and licenses."
     }
   ]
 }

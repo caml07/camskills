@@ -318,3 +318,12 @@ Upstream audit 2026-12-12 (2026-12-13 UTC):
   backup at `~/.local/state/camskills/upstream-backups/20261213T054821399311Z-ponytail-plugin/`.
   Other plugins, cached packages and user data were preserved. The new
   skills replace automatic injection with explicit/contextual invocation.
+
+## Reverse engineering intake — 2026-12-13
+
+- Android Reverse Engineering: `SimoneAvogadro/android-reverse-engineering-skill` @ `83b71755a54cb5d236242c64cb8efb54ce0a6924` (Apache-2.0). Portable paths and explicit dependency approval; notices retained.
+- Rekit: `batteryshark/rekit` @ `a1cd79de6ea9a3ed592993d752bcd940323cbb00` (Apache-2.0). Only `bin-triage` and `hex-view`, using standalone Python scripts rather than CLI/plugin. Both sources tracked in review mode.
+- P4nda0s/reverse-skills @ `a2baa31c58a3567977188414da68c8c842057152`: MIT stated in README but no standalone license; deferred pending licensing and portability review.
+- zhaoxuya520/reverse-skill @ `b972ad0e90f26d8f044828f004da22a4a585da12`: deferred; coupled tool bootstrap and broader scope.
+- AthenDrakomin-hub/agent-skills @ `df736dbcb32100d5eefc84005dd0653978efc2b8`: deferred; overlapping router and broader live-service workflows.
+- Pstack already contains `how`, `why`, `arena`, `interrogate`, `figure-it-out`, `swarm`, `technical-writing` and `show-me-your-work`; no duplicate imports.

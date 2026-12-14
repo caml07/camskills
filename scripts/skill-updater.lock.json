@@ -1,5 +1,6 @@
 {
   "revisions": {
+    "android-reverse-engineering": "83b71755a54cb5d236242c64cb8efb54ce0a6924",
     "expo": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
     "humanizer": "5b35b0f0d205cdfc36fc3f07930ca5ed1751a2e3",
     "impeccable": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
@@ -8,6 +9,7 @@
     "mobile-app-ui-design": "0ad61f025fc647417d4b8fb0ca786cb493c5156a",
     "ponytail": "5cc61361772831d090f2f4c37129580d3be692ff",
     "pstack": "6ebb13ae532cc41940b4b03a1034cb2bcf981fbb",
+    "rekit": "a1cd79de6ea9a3ed592993d752bcd940323cbb00",
     "security-audit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
     "vercel-agent": "18e8440f8e9eebe072fe1617bf19af957e942a97",
     "vercel-skills": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3"
