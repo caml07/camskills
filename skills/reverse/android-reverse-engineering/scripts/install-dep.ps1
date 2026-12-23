@@ -8,10 +8,21 @@
 #   2 — requires manual action
 param(
     [Parameter(Position=0)]
-    [string]$Dep
+    [string]$Dep,
+    [Alias('h')]
+    [switch]$Help
 )
 
 $ErrorActionPreference = 'Stop'
+# UTF-8 output so captured paths keep non-ASCII characters
+$script:CallerOutputEncoding = $null
+try {
+    $script:CallerOutputEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+} catch { }
+# The whole script runs inside this try: the caller's console encoding is
+# restored in the matching finally at the end, including on every 'exit'.
+try {
 
 function Show-Usage {
     Write-Host @"
@@ -36,7 +47,7 @@ The script detects available package managers (winget, scoop, choco), then:
     exit 0
 }
 
-if (-not $Dep -or $Dep -eq '-h' -or $Dep -eq '--help') { Show-Usage }
+if ($Help -or -not $Dep -or $Dep -eq '-h' -or $Dep -eq '--help') { Show-Usage }
 
 # --- Detect environment ---
 $hasWinget = [bool](Get-Command winget -ErrorAction SilentlyContinue)
@@ -90,10 +101,24 @@ $localShare = Join-Path $env:USERPROFILE '.local\share'
 # Dependency installers
 # =====================================================================
 
+# First "... version "..."" line of `java -version`, skipping the "Picked up _JAVA_OPTIONS/
+# JAVA_TOOL_OPTIONS: ..." notice. java writes to stderr: under 'Stop' PS 5.1 turns that into a
+# terminating NativeCommandError, so run it with 'Continue' (as check-deps.ps1 does).
+function Get-JavaVersionLine {
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { $lines = @(& java -version 2>&1 | ForEach-Object { "$_" }) }
+    catch { $lines = @("$_") }
+    finally { $ErrorActionPreference = $prev }
+    $line = $lines | Where-Object { $_ -match ' version "' } | Select-Object -First 1
+    if (-not $line) { $line = $lines | Select-Object -First 1 }
+    return "$line"
+}
+
 function Install-Java {
     $javaBin = Get-Command java -ErrorAction SilentlyContinue
     if ($javaBin) {
-        $verOutput = & java -version 2>&1 | Select-Object -First 1
+        $verOutput = Get-JavaVersionLine
         if ("$verOutput" -match '"(\d+)') {
             $ver = [int]$Matches[1]
             if ($ver -ge 17) {
@@ -120,7 +145,7 @@ function Install-Java {
     # Verify
     $javaBin = Get-Command java -ErrorAction SilentlyContinue
     if ($javaBin) {
-        Write-Ok "Java installed: $(& java -version 2>&1 | Select-Object -First 1)"
+        Write-Ok "Java installed: $(Get-JavaVersionLine)"
     } else {
         Write-Fail "Java installation may require a terminal restart for PATH update."
         exit 1
@@ -457,5 +482,11 @@ switch ($Dep) {
         Write-Host "Error: Unknown dependency '$Dep'" -ForegroundColor Red
         Write-Host "Available: java, jadx, vineflower, dex2jar, apktool, adb, asc"
         exit 1
+    }
+}
+
+} finally {
+    if ($script:CallerOutputEncoding) {
+        try { [Console]::OutputEncoding = $script:CallerOutputEncoding } catch { }
     }
 }

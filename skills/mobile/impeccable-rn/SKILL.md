@@ -5,7 +5,7 @@ description: >-
   visual existente y evidencia de código o dispositivo. Úsala para cambiar una
   pantalla, crear un flujo nuevo o auditar accesibilidad, rendimiento,
   plataformas y adaptación. No usa browser, HTML, CSS, CSP ni live preview web.
-version: 2.1.2-rn-curated
+version: 2.1.3-rn-curated
 user-invocable: true
 argument-hint: "[craft|audit] [target]"
 license: Apache-2.0

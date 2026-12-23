@@ -40,7 +40,7 @@ cd camskills
 
 1. Elige **Install / Sync**.
 2. Elige el perfil (para comenzar, **Essentials**).
-3. Selecciona **Codex**, **OpenCode** o ambos.
+3. Selecciona **Codex**, **OpenCode**, **Claude Code** o los tres.
 4. Revisa el resumen de enlaces por crear, enlaces existentes y conflictos.
 5. Confirma. Reinicia el agente para actualizar el descubrimiento.
 
@@ -63,6 +63,8 @@ enlace y la detección de archivos gestionados.
 ./setup install --profile core --agent both -y
 ./setup install --profile web --agent codex -y
 ./setup install --profile mobile --agent opencode -y
+./setup install --profile all --agent claude -y
+./setup install --profile core --agent all -y
 ./setup install --profile all --agent both --dry-run
 ```
 
@@ -118,7 +120,8 @@ Opciones comunes:
 - `--profile <nombre>`: selecciona una colección curada.
 - `--category <nombre>`: añade una categoría, repetible.
 - `--skill <nombre>`: selecciona una skill, repetible.
-- `--agent opencode|codex|both`: limita los destinos.
+- `--agent opencode|codex|claude|both|all`: limita los destinos. `both`
+  conserva Codex + OpenCode; `all` incluye también Claude Code.
 - `-y` o `--yes`: confirma operaciones sin interacción. Obligatorio al escribir
   desde scripts, cron o CI sin terminal.
 - `--dry-run`: previsualiza sin crear directorios o enlaces.
@@ -167,6 +170,7 @@ archivo de usuario sin inspeccionarlo.
 |:--|:--|:--|
 | OpenCode | `~/.config/opencode/skills/` | `skills/<category>/<name>` |
 | Codex | `~/.agents/skills/` | `codex/.agents/skills/<name>` cuando exista, o el origen canónico |
+| Claude Code | `~/.claude/skills/` | `skills/<category>/<name>` (sin el `skill-creator` específico de OpenCode) |
 
 Puedes usar rutas de prueba sin tocar tu entorno actual:
 
@@ -176,8 +180,10 @@ CAMSKILLS_CODEX_DIR=/tmp/demo-codex \
 ./setup install --profile core --agent both --dry-run
 ```
 
-Ambas rutas se pueden configurar con variables de entorno:
-`CAMSKILLS_OPENCODE_DIR` y `CAMSKILLS_CODEX_DIR`.
+Las rutas se pueden configurar con variables de entorno:
+`CAMSKILLS_OPENCODE_DIR`, `CAMSKILLS_CODEX_DIR` y `CAMSKILLS_CLAUDE_DIR`.
+Claude Code usa `$CLAUDE_CONFIG_DIR/skills` si se define `CLAUDE_CONFIG_DIR`
+y no se especifica un destino propio de CamSkills.
 `OPENCODE_SKILLS_DIR` sigue siendo reconocido por compatibilidad.
 
 ## Actualización
@@ -203,6 +209,11 @@ La descripción de la skill permite que el agente la descubra; si deseas una
 regla explícita, añade un puntero en el `AGENTS.md` de tu proyecto o de tu
 configuración global indicando que consulte `cam-route/SKILL.md` antes de tareas
 de ingeniería y que omita el router para preguntas simples.
+
+En Claude Code, el archivo de instrucciones equivalente es `CLAUDE.md`.
+Puedes invocar `/cam-route` o `/ponytail` en una sesión nueva; los flujos
+que dependen de MCPs, plugins o subagentes requieren sus herramientas
+correspondientes. El instalador no los configura.
 
 Pstack está instalado en modalidad **skills-only**. El instalador tampoco
 configura plugins de OpenCode como Ponytail, ni hooks de Claude Code, ni

@@ -44,6 +44,7 @@ reglas son criterios de revisión, no una receta para introducir librerías.
 - Probar `fontScale` grande, fallback de fuentes, pesos ausentes y textos largos.
 - Usar tokens existentes; no crear una escala paralela por pantalla.
 - RTL, idiomas y expansión de copy se revisan solo si el producto los soporta.
+- Si se soporta turco o azerí, las conversiones de texto visible deben usar la locale del producto: `toLocaleUpperCase("tr")` o `toLocaleLowerCase("az")`, por ejemplo. Verificar `i/İ` e `I/ı` en textos renderizados; no aplicar conversiones de locale a identificadores, claves ni rutas/URLs sensibles a mayúsculas.
 
 ## Listas y rendimiento
 

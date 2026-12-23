@@ -5,8 +5,8 @@
 - Upstream: `pbakaus/impeccable`
 - Tipo: fork curado, no espejo funcional
 - Base upstream revisada: `c0f495212236129c2e92aaf7714a3a9914569d13`
-- Último upstream revisado: `6a5c946804d4429fbc04662917b5f1d1cd276be9` (4.13.8)
-- Fecha de revisión: 2026-12-12
+- Último upstream revisado: `e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7` (4.13.20)
+- Fecha de revisión: 2026-12-22
 - Licencia declarada por el fork: Apache-2.0; conservar notices del upstream si se redistribuyen archivos derivados.
 - Resultado de revisión: importados criterios nativos de Operate/Read,
   crítica sin detector web, inspección de estados interactivos, restauración
@@ -33,6 +33,8 @@
   versionada con comprobación de vigencia y la distinción entre refinamiento
   y rediseño explícito. No se importan el launcher, hooks de Codex, comp-led
   builds, browser, puntuaciones obligatorias ni persistencia CLI de informes.
+
+- Revisión 2026-12-22: 4.13.8 a 4.13.20. Se integra casing localizado para turco y azerí en texto visible exclusivamente; preserva identificadores y rutas sensibles a mayúsculas. Se descartan las actualizaciones de launcher, browser MCP, captura web, comp-led y CMD: no aplican al contrato RN.
 
 ## Qué se importa
 

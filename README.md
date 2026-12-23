@@ -2,13 +2,14 @@
 
 # CamSkills
 
-**One collection. Two agents. The right skill for the job.**
+**One collection. Three agents. The right skill for the job.**
 
 Una colección curada de skills para desarrollo asistido por agentes.
 Rutas inteligentes, workflows verificables y una instalación que respeta tu entorno.
 
 [![OpenCode](https://img.shields.io/badge/OpenCode-supported-151B20?style=flat-square)](https://opencode.ai)
 [![Codex](https://img.shields.io/badge/Codex-supported-151B20?style=flat-square)](https://developers.openai.com/codex)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-supported-151B20?style=flat-square)](https://code.claude.com)
 [![Python](https://img.shields.io/badge/installer-Python_3.9%2B-6FAF8C?style=flat-square)](docs/INSTALL.md)
 [![Agent Skills](https://img.shields.io/badge/format-Agent_Skills-6FAF8C?style=flat-square)](https://agentskills.io)
 [![Validation](https://github.com/caml07/camskills/actions/workflows/validate.yml/badge.svg)](https://github.com/caml07/camskills/actions/workflows/validate.yml)
@@ -39,13 +40,13 @@ cd camskills
 
 En Windows, sustituye `./setup` por `.\setup.cmd` en los ejemplos.
 
-Abre el menú interactivo, escoge un perfil y selecciona **Codex**, **OpenCode** o ambos. No necesita sudo ni instala dependencias de terceros. Si tienes [gum](https://github.com/charmbracelet/gum), el menú usa un selector TUI; sin gum sigue funcionando con un menú de texto.
+Abre el menú interactivo, escoge un perfil y selecciona **Codex**, **OpenCode**, **Claude Code** o los tres. No necesita sudo ni instala dependencias de terceros. Si tienes [gum](https://github.com/charmbracelet/gum), el menú usa un selector TUI; sin gum sigue funcionando con un menú de texto.
 
 ```text
 ╭──────────────────────────────────────────────────╮
 │  CAMSKILLS   /   AGENT SKILL MANAGER             │
 ╰──────────────────────────────────────────────────╯
-  153 skills / Codex + OpenCode / no sudo
+  153 skills / Codex + OpenCode + Claude Code / no sudo
 
   › Install / Sync
     Browse catalog
@@ -67,6 +68,12 @@ Abre el menú interactivo, escoge un perfil y selecciona **Codex**, **OpenCode**
 
 # Expo / React Native para OpenCode.
 ./setup install --profile mobile --agent opencode -y
+
+# Colección compatible con Claude Code.
+./setup install --profile all --agent claude -y
+
+# Essentials para los tres agentes.
+./setup install --profile core --agent all -y
 
 # Ver todos los cambios sin tocar el sistema.
 ./setup install --profile all --dry-run
@@ -151,6 +158,12 @@ python3 scripts/skill-updater.py review --source impeccable
 `skill-updater` conserva los forks curados y los cambios locales; no ejecuta
 hooks ni instala plugins de terceros. Puedes instalar su skill en ambos agentes
 con `./setup install --skill skill-updater --agent both -y`.
+
+Para los tres agentes usa `--agent all`. `both` conserva su significado
+histórico (Codex + OpenCode). Claude Code no enlaza `skill-creator`, que
+depende del plugin específico de OpenCode; las demás skills se vinculan a
+sus fuentes canónicas. Los flujos que necesiten herramientas, MCPs o
+subagentes externos siguen sujetos a su disponibilidad en cada runtime.
 
 `--replace` es **opt-in**: antes de sustituir un archivo, enlace o directorio preexistente, lo guarda en una copia de seguridad bajo `~/.local/state/camskills/backups/` (o `$XDG_STATE_HOME/camskills/backups/`). La desinstalación solo elimina enlaces que reconoce como propios; no borra carpetas ajenas.
 

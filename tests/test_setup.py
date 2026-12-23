@@ -20,11 +20,13 @@ class SetupTests(unittest.TestCase):
         root = Path(self.temp.name)
         self.open_dir = root / "opencode/skills"
         self.codex_dir = root / "codex/skills"
+        self.claude_dir = root / "claude/skills"
         self.state = root / "state"
         self.env = dict(os.environ)
         self.env.update({
             "CAMSKILLS_OPENCODE_DIR": str(self.open_dir),
             "CAMSKILLS_CODEX_DIR": str(self.codex_dir),
+            "CAMSKILLS_CLAUDE_DIR": str(self.claude_dir),
             "XDG_STATE_HOME": str(self.state),
             "NO_COLOR": "1",
             "TERM": "dumb",
@@ -46,6 +48,7 @@ class SetupTests(unittest.TestCase):
         self.run_setup("install", "--dry-run", "--profile", "all")
         self.assertFalse(self.open_dir.exists())
         self.assertFalse(self.codex_dir.exists())
+        self.assertFalse(self.claude_dir.exists())
         self.assertFalse(self.state.exists())
 
     def test_core_install_is_idempotent_and_picks_correct_sources(self):
@@ -62,6 +65,36 @@ class SetupTests(unittest.TestCase):
         again = self.run_setup("install", "--profile", "core", "-y")
         self.assertIn("Nothing to change", again)
         self.run_setup("doctor")
+
+    def test_claude_install_and_remove(self):
+        args = ("--skill", "cam-route", "--skill", "tdd", "--agent", "claude", "-y")
+        self.run_setup("install", *args)
+        self.assertEqual((self.claude_dir / "cam-route").resolve(), ROOT / "skills/workflow/cam-route")
+        self.assertEqual((self.claude_dir / "tdd").resolve(), ROOT / "skills/engineering/tdd")
+        self.assertIn("Nothing to change", self.run_setup("install", *args))
+        self.assertFalse(self.codex_dir.exists())
+        self.assertFalse(self.open_dir.exists())
+        self.run_setup("doctor")
+        self.run_setup("remove", *args)
+        self.assertFalse((self.claude_dir / "cam-route").exists())
+
+    def test_all_agents_and_legacy_both(self):
+        self.run_setup("install", "--skill", "cam-route", "--agent", "both", "-y")
+        self.assertFalse(self.claude_dir.exists())
+        self.run_setup("install", "--skill", "cam-route", "--agent", "all", "-y")
+        for directory in (self.open_dir, self.codex_dir, self.claude_dir):
+            self.assertTrue((directory / "cam-route").is_symlink())
+
+    def test_claude_conflict_preserved(self):
+        existing = self.claude_dir / "cam-route"
+        existing.mkdir(parents=True)
+        (existing / "SKILL.md").write_text("user skill")
+        self.run_setup("install", "--skill", "cam-route", "--agent", "claude", "-y", expected=2)
+        self.assertEqual((existing / "SKILL.md").read_text(), "user skill")
+
+    def test_claude_skips_opencode_plugin_workflow(self):
+        self.run_setup("install", "--skill", "skill-creator", "--agent", "claude", "-y", expected=2)
+        self.assertFalse(self.claude_dir.exists())
 
     def test_conflicts_are_never_destroyed_by_default(self):
         existing = self.open_dir / "cam-route"

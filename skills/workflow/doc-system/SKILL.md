@@ -4,6 +4,7 @@ description: >-
   Ayuda a crear y mantener documentación técnica humana en Markdown.
   Usa Requirements para BRD/PRD/FRD, Reference para TRD/arquitectura/API,
   Change para TDD/planes, ADR para decisiones y Runbook para operación.
+  Admite indice canonico numerado 000.INDEX.md, FR/NFR verificables y ADR.
   Revisa documentos con evidencia real y nunca finge haber ejecutado checks.
   Español por defecto. Activa cuando el usuario pida documentar, revisar,
   actualizar o diseñar la documentación de un proyecto.
@@ -65,6 +66,62 @@ docs/runbook.md
 
 Frontmatter es opcional. Si existe, no lo reescribas; como mínimo puede contener
 `tipo`, `estado`, `verificado_el` y `fuentes`.
+
+### Modo canónico numerado (opt-in; estilo Cam)
+
+Si el usuario pide `000.INDEX.md`, `001.Product.md` o el proyecto **ya**
+usa números, conserva esa convención. No impongas esta nomenclatura a todos
+los repositorios, ni renumeres documentos o borres borradores legacy.
+
+```text
+docs/
+  000.INDEX.md          # mapa, estado y fuente de verdad
+  001.Product.md        # BRD/PRD: problema, personas, alcance
+  002.Requirements.md   # FR/NFR y criterios verificables
+  003.Architecture.md   # TRD, contexto, contenedores, datos e interfaces
+  004.<Area>.md         # opcional: solo si el area necesita detalle propio
+  adr/ADR-001-*.md      # decisiones con historia inmutable
+```
+
+- La secuencia es **navegación**, no un catálogo obligatorio de archivos.
+  Elegir números siguientes por tema y registrarlos en el índice.
+- `000.INDEX.md` es la entrada única: propósito de cada documento, estado
+  (`draft`, `proposed`, `accepted`, `superseded`), propietario, relaciones
+  y decisiones pendientes. El README solo enlaza al índice.
+- Mantener una única fuente de verdad por hecho. Documentos legacy quedan
+  enlazados como históricos; no duplicar sus requisitos en varios sitios.
+- Mover/renombrar archivos únicamente cuando el usuario lo autorice y actualizar
+  enlaces existentes. Antes de migrar, revisar `git status`.
+
+### Requisitos y trazabilidad (inspiración ISO/IEC/IEEE 29148)
+
+Al documentar FR y NFR, usar IDs estables `FR-001` y `NFR-001`; cada uno
+contiene una declaración única, actor/condición, prioridad (Must/Should/Could),
+fuente, estado y **criterio observable de aceptación o prueba**. Las métricas
+no medidas se identifican como **objetivo propuesto**, nunca como capacidad real.
+Vincular `FR/NFR -> decisión de arquitectura/ADR -> prueba` cuando existan;
+sin implementación, marcar `test pendiente`. Si dos requisitos se contradicen,
+no reconciliar inventando acuerdos: anotar el conflicto para decisión humana.
+
+### Arquitectura y revisiones ligeras (inspiración arc42 / C4)
+
+- Documentar contexto, restricciones, 2-4 decisiones núcleo, diseño en runtime,
+  despliegue y riesgos. Un diagrama de contexto y uno de contenedores bastan
+  normalmente; componentes o código solo si resuelven una duda concreta.
+- Distinguir `propuesto` de `desplegado/verificado` y decisiones de proveedor
+  de alternativas. Incluir supuestos, modelo de amenazas y costos variables
+  cuando aplican; fuentes oficiales con fecha de consulta para precios.
+- Escribir un ADR solo para una alternativa **con impacto real**. Sus estados:
+  `proposed` (pendiente), `accepted` (decidida), `superseded` (reemplazada).
+  La aceptación requiere evidencia de acuerdo, no solo un borrador convincente.
+- Revisión tipo Ponytail: ¿se puede eliminar el documento, servicio o diagrama
+  sin perder capacidad? Priorizar el cambio mínimo completo **sin sacrificar
+  seguridad, pruebas, recuperación de datos ni trazabilidad**.
+
+Referencias abiertas que orientan la práctica, **no certifican cumplimiento**:
+`https://www.iso.org/standard/72089.html`,
+`https://arc42.org/documentation/`,
+`https://c4model.com/` y `https://adr.github.io/`.
 
 ## Mermaid
 

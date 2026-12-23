@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # install-dep.sh — Install a single dependency for Android reverse engineering
 # Usage: install-dep.sh <dependency>
+# Run it as your own user, not with sudo: per-user tools go to ~/.local and
+# system packages are installed through sudo by the script itself.
 # Dependencies: java, jadx, vineflower, dex2jar, apktool, adb, asc
 #
 # Exit codes:
@@ -8,6 +10,11 @@
 #   1 — installation failed
 #   2 — requires manual action (e.g. sudo needed but not available)
 set -euo pipefail
+
+# Ensure user-local bin is in PATH (previous installs may have placed tools there)
+if [[ -d "$HOME/.local/bin" ]] && [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
 
 usage() {
   cat <<EOF
@@ -32,11 +39,32 @@ EOF
   exit 0
 }
 
-if [[ $# -lt 1 || "$1" == "-h" || "$1" == "--help" ]]; then
+DEP=""
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) usage ;;
+    -*) echo "Error: Unknown option $arg" >&2; exit 1 ;;
+    *) DEP="$arg" ;;
+  esac
+done
+if [[ -z "$DEP" ]]; then
   usage
 fi
 
-DEP="$1"
+# Per-user tools go to ~/.local of the user running this script. Under sudo they
+# would land in root's home, so refuse: system packages (Java, zip, ...) are
+# installed through sudo by this script itself, or it prints the exact
+# 'sudo apt-get install ...' command and exits 2.
+case "$DEP" in
+  jadx|vineflower|fernflower|dex2jar|apktool|asc|droidasc)
+    if [[ "$(id -u)" -eq 0 ]] && [[ -n "${SUDO_USER:-}" ]] && [[ "$SUDO_USER" != "root" ]]; then
+      echo "Error: do not run 'install-dep.sh $DEP' with sudo." >&2
+      echo "  It installs per-user tools into ~/.local, which would end up in root's home" >&2
+      echo "  instead of $SUDO_USER's. Run it as $SUDO_USER: it calls sudo itself for system" >&2
+      echo "  packages, or prints the exact sudo command to run first and exits 2." >&2
+      exit 1
+    fi ;;
+esac
 
 # --- Detect environment ---
 OS="unknown"
@@ -60,13 +88,18 @@ elif command -v pacman &>/dev/null; then
   PKG_MANAGER="pacman"
 fi
 
-# Check sudo availability
+# Check sudo availability — must actually work, not just exist
 if command -v sudo &>/dev/null; then
   if sudo -n true 2>/dev/null; then
+    # Passwordless sudo works (NOPASSWD or cached credentials)
+    HAS_SUDO=true
+  elif [[ -t 0 ]]; then
+    # stdin is a terminal — sudo can prompt for password interactively
     HAS_SUDO=true
   else
-    # sudo exists but may need password — we'll try it and let it prompt
-    HAS_SUDO=true
+    # sudo exists but can't authenticate (no TTY, no cached credentials)
+    # This happens inside Claude Code, CI, cron, pipes, etc.
+    HAS_SUDO=false
   fi
 fi
 
@@ -74,8 +107,13 @@ info()  { echo "[INFO] $*"; }
 ok()    { echo "[OK] $*"; }
 fail()  { echo "[FAIL] $*" >&2; }
 manual() {
-  echo "[MANUAL] $*" >&2
-  echo "         Cannot install automatically. Please install manually and retry." >&2
+  echo "" >&2
+  echo "[MANUAL ACTION REQUIRED]" >&2
+  echo "  Cannot install automatically (no interactive terminal for sudo)." >&2
+  echo "  Please run the following command in a terminal, then retry:" >&2
+  echo "" >&2
+  echo "    $*" >&2
+  echo "" >&2
   exit 2
 }
 
@@ -92,7 +130,7 @@ pkg_install() {
         info "Installing $pkg via apt..."
         sudo apt-get update -qq && sudo apt-get install -y -qq "$pkg"
       else
-        manual "Run: sudo apt-get install $pkg"
+        manual "sudo apt-get update && sudo apt-get install -y $pkg"
       fi
       ;;
     dnf)
@@ -100,7 +138,7 @@ pkg_install() {
         info "Installing $pkg via dnf..."
         sudo dnf install -y "$pkg"
       else
-        manual "Run: sudo dnf install $pkg"
+        manual "sudo dnf install -y $pkg"
       fi
       ;;
     pacman)
@@ -108,13 +146,42 @@ pkg_install() {
         info "Installing $pkg via pacman..."
         sudo pacman -S --noconfirm "$pkg"
       else
-        manual "Run: sudo pacman -S $pkg"
+        manual "sudo pacman -S $pkg"
       fi
       ;;
     *)
       manual "No supported package manager found. Install $pkg manually."
       ;;
   esac
+}
+
+# --- Helper: check that a tool needed by this script is available ---
+require_tool() {
+  local tool="$1"
+  if command -v "$tool" &>/dev/null; then
+    return 0
+  fi
+
+  # Build the install command for the user
+  local install_cmd=""
+  case "$PKG_MANAGER" in
+    brew)   install_cmd="brew install $tool" ;;
+    apt)    install_cmd="sudo apt-get update && sudo apt-get install -y $tool" ;;
+    dnf)    install_cmd="sudo dnf install -y $tool" ;;
+    pacman) install_cmd="sudo pacman -S $tool" ;;
+  esac
+
+  echo "" >&2
+  echo "[MISSING PREREQUISITE] '$tool' is required by install-dep.sh but is not installed." >&2
+  if [[ -n "$install_cmd" ]]; then
+    echo "  Please run the following command in a terminal first, then retry:" >&2
+    echo "" >&2
+    echo "    $install_cmd" >&2
+  else
+    echo "  Please install '$tool' using your system package manager, then retry." >&2
+  fi
+  echo "" >&2
+  exit 2
 }
 
 # --- Helper: download a file ---
@@ -125,8 +192,7 @@ download() {
   elif command -v wget &>/dev/null; then
     wget -q -O "$dest" "$url"
   else
-    fail "Neither curl nor wget available."
-    return 1
+    require_tool "curl"  # exits with instructions
   fi
 }
 
@@ -135,9 +201,9 @@ gh_latest_tag() {
   local repo="$1"
   local url="https://api.github.com/repos/$repo/releases/latest"
   if command -v curl &>/dev/null; then
-    curl -fsSL "$url" | grep '"tag_name"' | head -1 | sed 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/'
+    curl -fsSL "$url" | grep '"tag_name"' | sed -n 1p | sed 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/'
   elif command -v wget &>/dev/null; then
-    wget -q -O - "$url" | grep '"tag_name"' | head -1 | sed 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/'
+    wget -q -O - "$url" | grep '"tag_name"' | sed -n 1p | sed 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/'
   fi
 }
 
@@ -171,7 +237,7 @@ add_to_profile() {
 install_java() {
   if command -v java &>/dev/null; then
     local ver
-    ver=$(java -version 2>&1 | head -1 | sed -n 's/.*"\([0-9]*\)\..*/\1/p')
+    ver=$(java -version 2>&1 | grep ' version "' | sed -n 's/.*"\([0-9]*\)\..*/\1/p' || true)
     if [[ -n "$ver" ]] && (( ver >= 17 )); then
       ok "Java $ver already installed"
       return 0
@@ -189,7 +255,7 @@ install_java() {
 
   # Verify
   if command -v java &>/dev/null; then
-    ok "Java installed: $(java -version 2>&1 | head -1)"
+    ok "Java installed: $(java -version 2>&1 | grep ' version "' | sed -n 1p)"
   else
     fail "Java installation may require PATH update."
     if [[ "$PKG_MANAGER" == "brew" ]]; then
@@ -204,6 +270,9 @@ install_jadx() {
     ok "jadx already installed: $(jadx --version 2>/dev/null || echo 'unknown')"
     return 0
   fi
+
+  # Check prerequisites for download-based install
+  require_tool "unzip"
 
   # Try brew first (cleanest)
   if [[ "$PKG_MANAGER" == "brew" ]]; then
@@ -320,6 +389,9 @@ install_dex2jar() {
     return 0
   fi
 
+  # Check prerequisites for download-based install
+  require_tool "unzip"
+
   # Try brew
   if [[ "$PKG_MANAGER" == "brew" ]]; then
     info "Installing dex2jar via Homebrew..."
@@ -365,7 +437,7 @@ install_dex2jar() {
   if [[ -f "$install_dir/d2j-dex2jar.sh" ]]; then
     bin_dir="$install_dir"
   else
-    bin_dir=$(find "$install_dir" -name "d2j-dex2jar.sh" -exec dirname {} \; | head -1)
+    bin_dir=$(find "$install_dir" -name "d2j-dex2jar.sh" -exec dirname {} \; | sed -n 1p)
   fi
 
   if [[ -z "$bin_dir" ]]; then
@@ -389,22 +461,79 @@ install_dex2jar() {
 }
 
 install_apktool() {
+  # Minimum version for modern APKs (targetSdk 34+)
+  local MIN_MAJOR=2 MIN_MINOR=9 MIN_PATCH=0
+  local need_install=false
+
   if command -v apktool &>/dev/null; then
-    ok "apktool already installed"
-    return 0
+    local ver_raw
+    ver_raw=$(apktool --version 2>/dev/null | sed -n 1p | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | sed -n 1p)
+    if [[ -n "$ver_raw" ]]; then
+      local cur_major cur_minor cur_patch
+      IFS='.' read -r cur_major cur_minor cur_patch <<< "$ver_raw"
+      cur_major=${cur_major:-0}; cur_minor=${cur_minor:-0}; cur_patch=${cur_patch:-0}
+
+      if (( cur_major > MIN_MAJOR )) || \
+         (( cur_major == MIN_MAJOR && cur_minor > MIN_MINOR )) || \
+         (( cur_major == MIN_MAJOR && cur_minor == MIN_MINOR && cur_patch >= MIN_PATCH )); then
+        ok "apktool $ver_raw already installed (>= ${MIN_MAJOR}.${MIN_MINOR}.${MIN_PATCH})"
+        return 0
+      else
+        info "apktool $ver_raw found but >= ${MIN_MAJOR}.${MIN_MINOR}.${MIN_PATCH} is required — upgrading..."
+        need_install=true
+      fi
+    else
+      ok "apktool detected (could not parse version — assuming compatible)"
+      return 0
+    fi
+  else
+    need_install=true
   fi
 
-  case "$PKG_MANAGER" in
-    brew)    info "Installing apktool via Homebrew..."; brew install apktool ;;
-    apt)     pkg_install "apktool" ;;
-    *)       manual "Install apktool from https://apktool.org/docs/install" ;;
-  esac
+  if [[ "$need_install" == true ]]; then
+    # User-local install from GitHub (no sudo needed, takes PATH precedence)
+    info "Installing apktool from GitHub releases to ~/.local/bin..."
+    local tag
+    tag=$(gh_latest_tag "iBotPeaches/Apktool")
+    if [[ -z "$tag" ]]; then
+      tag="v2.10.0"  # fallback known-good version
+      info "Could not fetch latest tag, using fallback: $tag"
+    fi
 
-  if command -v apktool &>/dev/null; then
-    ok "apktool installed"
-  else
-    fail "apktool installation may have failed."
-    exit 1
+    local version="${tag#v}"
+    local install_dir="$HOME/.local/share/apktool"
+    mkdir -p "$install_dir" "$HOME/.local/bin"
+
+    info "Downloading apktool $version..."
+    download "https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_${version}.jar" \
+      "$install_dir/apktool.jar" 2>/dev/null || \
+    download "https://github.com/iBotPeaches/Apktool/releases/download/${tag}/apktool_${version}.jar" \
+      "$install_dir/apktool.jar"
+
+    if [[ ! -f "$install_dir/apktool.jar" ]]; then
+      fail "Failed to download apktool $version."
+      manual "Download from https://apktool.org/docs/install"
+    fi
+
+    # Create wrapper script
+    cat > "$HOME/.local/bin/apktool" <<'WRAPPER'
+#!/usr/bin/env bash
+exec java -jar "$HOME/.local/share/apktool/apktool.jar" "$@"
+WRAPPER
+    chmod +x "$HOME/.local/bin/apktool"
+
+    export PATH="$HOME/.local/bin:$PATH"
+    add_to_profile 'export PATH="$HOME/.local/bin:$PATH"'
+
+    # Verify
+    local installed_ver
+    installed_ver=$("$HOME/.local/bin/apktool" --version 2>/dev/null | sed -n 1p | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | sed -n 1p)
+    if [[ -n "$installed_ver" ]]; then
+      ok "apktool $installed_ver installed to $install_dir"
+    else
+      fail "apktool installation may have failed."
+      exit 1
+    fi
   fi
 }
 

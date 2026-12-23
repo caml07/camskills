@@ -36,4 +36,4 @@ the license published by each project is authoritative.
 ## Your responsibility
 
 These tools decompile software. Make sure you have the right to analyze the
-files you process. See the [Disclaimer](README.md#disclaimer) in the README.
+files you process. See the upstream [Disclaimer](https://github.com/SimoneAvogadro/android-reverse-engineering-skill/blob/b26078b80b953061739e1edecca1fc3a1d7f00dc/README.md#disclaimer) in the README.

@@ -327,3 +327,55 @@ Upstream audit 2026-12-12 (2026-12-13 UTC):
 - zhaoxuya520/reverse-skill @ `b972ad0e90f26d8f044828f004da22a4a585da12`: deferred; coupled tool bootstrap and broader scope.
 - AthenDrakomin-hub/agent-skills @ `df736dbcb32100d5eefc84005dd0653978efc2b8`: deferred; overlapping router and broader live-service workflows.
 - Pstack already contains `how`, `why`, `arena`, `interrogate`, `figure-it-out`, `swarm`, `technical-writing` and `show-me-your-work`; no duplicate imports.
+
+## Upstream refresh — 2026-12-22 (Managua)
+
+- Online check followed by an offline dry run and sync against the freshly
+  fetched revisions: 121 file operations, no reconciliation conflicts.
+  Backup: `~/.local/state/camskills/upstream-backups/20261223T035532224409Z`.
+- Pstack `3e3a9cb01fa805011d72b286a79ea873c415ed16`: 56 operations;
+  watch-PR, statechart, reflection, and shared runtime helpers.
+- Expo `759923e0f388dbdab41d014a47fbf87a74bf6621`: 5 operations;
+  Matt Pocock `6634aff3416b6cd9cc6ac825ab68349096ff35eb`: 9 operations.
+- Vercel skills `248fea646fa7fdc2ebee05b7c083550047bc884b` and
+  Humanizer `772ddef05eaca885ea74a24eb3ff56c96a200a3b`: one operation each.
+- Security audit `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`: 49 operations,
+  including safer file/git access and coverage/validation helpers.
+- Ponytail `c01848810e995f356b91dfcf5d1d24fa8c5dda67`: no changes in the
+  installed skill paths. Four other sources remain at their pinned revisions.
+- Protected forks were reviewed for change lists only, not reconciled:
+  Impeccable `e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7` (25 files,
+  including engine/launcher and design references) and Android RE
+  `b26078b80b953061739e1edecca1fc3a1d7f00dc` (9 files, including dependency
+  installation and decompilation scripts). Keep existing pinned locks until
+  manual intake of the portable adaptations is complete (including RN).
+- Setup now supports Claude Code via canonical skill links. No hooks, plugins,
+  credentials, or agent settings are changed. The OpenCode-specific
+  `skill-creator` is excluded from Claude's catalog installation.
+
+### Manual fork intake — 2026-12-22 (Managua)
+
+- Impeccable `e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7`: now 4.13.20,
+  engine 0.1.55. Reviewed 25 changed files, manually resolved the portable
+  skill-root and structured-question conflicts. Kept command quoting and
+  browser-MCP fallback changes; the launcher and checksum manifest match
+  the new engine. No hooks, plugins or downloaded executables were run.
+- Impeccable RN 2.1.3-rn-curated: updated native text casing guidance for
+  Turkish/Azerbaijani only. No web runtime, launchers or comps imported.
+- Android Reverse Engineering `b26078b80b953061739e1edecca1fc3a1d7f00dc`:
+  reviewed nine changed mapped files, integrated timeout/thread/heap flags,
+  bundle partial failures, dependency-install and Windows handling fixes.
+  Retained portable paths, authorized-artifact and dependency approval rules.
+  Omitted new upstream ad-analysis/SDK-neutralizer workflows and their
+  dependency commands, because this fork remains static analysis only.
+  License/notices retained and the upstream disclaimer link repaired.
+- Backup of the pre-intake files:
+  `~/.local/state/camskills/upstream-backups/20261223T040008524199Z-manual-forks`.
+- Validation: 23 Python tests, 5 router tests, shell/JS syntax, engine
+  checksum manifest and local Markdown references; four isolated fake-jadx
+  smoke checks (thread/heap, invalid flags, timeout, bundle partial failures).
+  `setup doctor` reports 152 Claude links and no conflicts. Live Claude
+  2.1.357 slash-command tests confirmed `/cam-route` reads its personal
+  route map and `/ponytail ultra` applies the minimal-solution policy.
+  Windows execution and real decompilers were not exercised; the Impeccable
+  engine binary was not downloaded or invoked. No router changes necessary.

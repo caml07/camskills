@@ -24,6 +24,8 @@ OPENCODE_DIR = Path(os.environ.get("CAMSKILLS_OPENCODE_DIR") or
                     str(HOME / ".config/opencode/skills")).expanduser()
 CODEX_DIR = Path(os.environ.get("CAMSKILLS_CODEX_DIR") or
                  str(HOME / ".agents/skills")).expanduser()
+CLAUDE_DIR = Path(os.environ.get("CAMSKILLS_CLAUDE_DIR") or
+                  str(Path(os.environ.get("CLAUDE_CONFIG_DIR") or HOME / ".claude") / "skills")).expanduser()
 STATE_DIR = Path(os.environ.get("XDG_STATE_HOME") or
                  str(HOME / ".local/state")).expanduser() / "camskills"
 HAS_TTY = sys.stdin.isatty() and sys.stdout.isatty()
@@ -45,7 +47,9 @@ PROFILE_LABELS = {
     "all": "Everything  - all skills, without duplicate aliases",
     "custom": "Custom      - choose categories",
 }
-AGENTS = ("opencode", "codex")
+AGENTS = ("opencode", "codex", "claude")
+# This workflow wraps an OpenCode-specific plugin; do not advertise it to Claude.
+CLAUDE_UNSUPPORTED = {"skill-creator"}
 
 
 def paint(value: str, color: str) -> str:
@@ -137,7 +141,7 @@ def source_for(name: str, agent: str, entries: dict[str, Path]) -> Path:
 
 
 def destination_for(name: str, agent: str) -> Path:
-    return (OPENCODE_DIR if agent == "opencode" else CODEX_DIR) / name
+    return {"opencode": OPENCODE_DIR, "codex": CODEX_DIR, "claude": CLAUDE_DIR}[agent] / name
 
 
 def path_exists(path: Path) -> bool:
@@ -210,7 +214,9 @@ def confirm(message: str, yes: bool) -> bool:
 
 
 def agents_for(value: str) -> list[str]:
-    return list(AGENTS) if value == "both" else [value]
+    if value == "both":
+        return ["opencode", "codex"]
+    return list(AGENTS) if value == "all" else [value]
 
 
 def print_plan(records: list[tuple[str, str, Path, Path]], replace: bool,
@@ -241,6 +247,9 @@ def records_for(names: list[str], agents: list[str], entries: dict[str, Path]):
     records = []
     for agent in agents:
         for name in names:
+            if agent == "claude" and name in CLAUDE_UNSUPPORTED:
+                line("skip", f"{agent}/{name}: OpenCode-specific workflow")
+                continue
             src = source_for(name, agent, entries)
             dest = destination_for(name, agent)
             records.append((state_for(dest, src), agent, dest, src))
@@ -252,8 +261,8 @@ def mutate(command: str, names: list[str], agents: list[str],
     heading(command.upper(), f"{len(names)} selected skills · {', '.join(agents)}")
     records = records_for(names, agents, entries)
     print_plan(records, args.replace and command == "install", args.verbose, command)
-    if not names:
-        line("warn", "No skills selected.")
+    if not records:
+        line("warn", "No supported skill targets selected.")
         return 2
     if args.dry_run:
         line("ok", "Dry run completed. No files changed.")
@@ -346,9 +355,11 @@ def show_status(entries: dict[str, Path], verbose: bool, check: bool) -> int:
             "Checks link targets; never touches your files.")
     problems = 0
     for agent in AGENTS:
-        directory = OPENCODE_DIR if agent == "opencode" else CODEX_DIR
+        directory = destination_for("", agent)
         linked, missing, conflicts = [], [], []
         for name in entries:
+            if agent == "claude" and name in CLAUDE_UNSUPPORTED:
+                continue
             state = state_for(directory / name, source_for(name, agent, entries))
             if state == "linked":
                 linked.append(name)
@@ -394,12 +405,14 @@ def guided_action(cmd: str, args: argparse.Namespace,
         line("skip", "No categories selected.")
         return 0
     agent_label = choice("Where should skills be linked?",
-                         ["Codex + OpenCode", "Codex only", "OpenCode only"])
+                         ["All three agents", "Codex + OpenCode", "Codex only", "OpenCode only", "Claude Code only"])
     if agent_label is None:
         return 0
     agents = {
+        "All three agents": list(AGENTS),
         "Codex + OpenCode": ["codex", "opencode"],
         "Codex only": ["codex"], "OpenCode only": ["opencode"],
+        "Claude Code only": ["claude"],
     }[agent_label]
     names = selected_skills(args, entries, groups,
                             profile=None if profile == "custom" else profile,
@@ -414,7 +427,7 @@ def run_interactive(args: argparse.Namespace, entries: dict[str, Path],
         print(f"Run '{LAUNCHER} --help' for all commands.")
         return 0
     while True:
-        heading("AGENT SKILL MANAGER", f"{len(entries)} skills  /  Codex + OpenCode  /  no sudo")
+        heading("AGENT SKILL MANAGER", f"{len(entries)} skills  /  Codex + OpenCode + Claude Code  /  no sudo")
         options = ["Install / Sync", "Browse catalog", "Doctor / Status",
                    "Remove installed skills", "Help", "Exit"]
         result = choice("What would you like to do?", options)
@@ -439,6 +452,8 @@ def show_help() -> None:
   ./setup install -y            Install Essentials for both agents
   ./setup install --profile web --agent codex
   ./setup install --category mobile --agent opencode
+  ./setup install --profile all --agent claude -y
+  ./setup install --profile core --agent all -y
   ./setup install --skill cam-route --skill impeccable
   ./setup install --profile all --dry-run
   ./setup install --profile all --replace -y
@@ -456,6 +471,7 @@ def show_help() -> None:
   Custom locations:
     CAMSKILLS_OPENCODE_DIR   OpenCode skills folder
     CAMSKILLS_CODEX_DIR      Codex shared skills folder
+    CAMSKILLS_CLAUDE_DIR     Claude Code skills folder
     XDG_STATE_HOME          Backup state parent
 """.replace("./setup", LAUNCHER))
 
@@ -467,7 +483,7 @@ def main() -> int:
     parser.add_argument("--profile", choices=[x for x in PROFILE_LABELS if x != "custom"])
     parser.add_argument("--category", action="append")
     parser.add_argument("--skill", action="append")
-    parser.add_argument("--agent", choices=[*AGENTS, "both"], default="both")
+    parser.add_argument("--agent", choices=[*AGENTS, "both", "all"], default="both")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--replace", action="store_true")
     parser.add_argument("--verbose", action="store_true")
